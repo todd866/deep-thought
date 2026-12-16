@@ -41,7 +41,7 @@ With Lean 4.36.0 through Elan and Python 3.10 or later, run from the repository 
 python3 atlas/atlas.py --max-dim 4 --certificates
 ```
 
-The core uses Lean and the Python standard library. The test script checks the proofs, exercises the detector, runs six groups of independent controls, generates twelve Lean examples in `.build/Atlas.lean` and checks them. Inspect `.build/results.json` for the five conflicting sets of laws and seven positive controls. A normal Lake build covers the library alone.
+The core uses Lean and the Python standard library. The test script checks the proofs, exercises the detector, runs six groups of atlas controls and three scanner regressions, generates twelve Lean examples in `.build/Atlas.lean` and checks them. Inspect `.build/results.json` for the five conflicting sets of laws and seven positive controls. A normal Lake build covers the library alone.
 
 To read a trusted, already compiled Lean project with a matching toolchain, run the following after building that project in its own checkout.
 

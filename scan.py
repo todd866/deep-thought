@@ -17,6 +17,26 @@ def digest(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
 
+def parse_log(log, modules):
+    """Lean may materialise the same generated equation lemma in several modules."""
+    unique, first, repeats, seen = {}, {}, {}, []
+    for line in log.splitlines():
+        if line.startswith('MODULE '):
+            seen.append(line[7:])
+        elif line.startswith('DT '):
+            row = json.loads(line[3:])
+            decl = row['decl']
+            if decl in unique:
+                if row != unique[decl]:
+                    raise ValueError(f'disagreement between occurrences of {decl}')
+                repeats.setdefault(decl, []).append(seen[-1])
+            else:
+                unique[decl], first[decl] = row, seen[-1]
+    if seen != modules:
+        raise ValueError('incomplete or out-of-order module import')
+    return [dict(row, module=first[n]) for n, row in unique.items()], repeats
+
+
 def run(root, name, output, only):
     if not re.fullmatch(r'[a-zA-Z0-9_-]+', name):
         raise ValueError(name)
@@ -62,18 +82,11 @@ def run(root, name, output, only):
     print(f'{name}: loading {len(modules)} modules, {len(stale)} directly stale', flush=True)
     env = dict(os.environ, LEAN_PATH=os.pathsep.join(str(p) for p in paths if p.is_dir()))
     proc = subprocess.run(['lean','-j1',driver], cwd=ROOT, env=env, text=True,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=480)
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=1200)
     (BUILD / f'{name}.log').write_text(proc.stdout)
     if proc.returncode:
-        raise RuntimeError(proc.stdout[:1300] + f" (see .build/{name}.log)")
-    rows, seen = [], []
-    for line in proc.stdout.splitlines():
-        if line.startswith('MODULE '):
-            seen.append(line[7:])
-        elif line.startswith('DT '):
-            rows.append(dict(json.loads(line[3:]), module=seen[-1]))
-    if seen != list(modules) or len({r['decl'] for r in rows}) != len(rows):
-        raise ValueError('incomplete or ambiguous import')
+        raise RuntimeError(proc.stdout[-1300:] + f" (see .build/{name}.log)")
+    rows, repeats = parse_log(proc.stdout, list(modules))
     for mod, sha in modules.items():
         if digest((root / LIB / Path(*mod.split('.'))).with_suffix('.olean')) != sha:
             raise ValueError(f'{mod} changed during scan')
@@ -81,7 +94,7 @@ def run(root, name, output, only):
     output.mkdir(exist_ok=True, parents=True)
     data = dict(name=name, checkout_head=head, reader=digest(ROOT/'DeepThought.lean'),
                 modules=modules, source_newer=stale, missing=missing, skipped=skipped,
-                counts=counts, results=rows)
+                counts=counts, repeated_in=repeats, results=rows)
     (output / f'{name}.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',',':'))+'\n')
     print(name, counts, 'missing',len(missing),'skipped',len(skipped), flush=True)
     for row in rows:

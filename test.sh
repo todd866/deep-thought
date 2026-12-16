@@ -17,5 +17,6 @@ run_meta do'
 lean -j1 .build/Check.lean > .build/bench.log || { cat .build/bench.log; exit 1; }
 python3 -B tests/score.py "$@"
 python3 -B -m unittest discover -s atlas -v
+python3 -B -m unittest discover -s tests -v
 python3 -B atlas/emit.py > .build/Atlas.lean
 lean -j1 -DwarningAsError=true .build/Atlas.lean

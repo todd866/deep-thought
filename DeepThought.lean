@@ -181,11 +181,12 @@ def inspectType (info : ConstantInfo) (explain : Bool) : MetaM Json := do
 
 def audit (n : Name) (explain := true) : MetaM Unit := do
   let info ← getConstInfo n
-  let result ← try
+  let result ← tryCatchRuntimeEx (do
     withNewMCtxDepth <| Core.withCurrHeartbeats <|
       withTheReader Core.Context (fun c => {c with maxHeartbeats := 8000000}) <|
-        inspectType info explain
-  catch _ => pure (Json.mkObj [("status","unknown"), ("reason","resource limit or error")])
+        inspectType info explain) fun e => do
+      if e.isInterrupt then throw e
+      return Json.mkObj [("status","unknown"), ("reason","resource limit or error")]
   IO.println ("DT " ++ (result.setObjVal! "decl" (toJson n)).compress)
 
 end DeepThought

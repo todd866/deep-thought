@@ -50,3 +50,7 @@ The score script verifies matching inputs and fails on misclassified certificate
 ## Further evaluation
 
 Freeze the checker before testing independently authored examples. Vary arity, the number of nested records, the size of minimal conflicts, definitional wrappers and implicit parameters. Compare with a direct F₂ solver given known incidence, then charge extraction costs separately. Report skipped and timed-out instances alongside successes. Review every alleged defect with the author. Empty input can be precisely what a theorem intends to prove.
+
+## Interpreting a corpus scan
+
+The scanner counts a name once per project. Several modules can materialise the same generated equation lemma. It retains the first occurrence, records additional module names under `repeated_in`, and refuses to aggregate if their verdicts differ. A missing or out-of-order import fails the run. An individual search that reaches Lean’s recursion or heartbeat budget returns unknown. These controls prevent a partial run from silently looking like a census. They do not establish that an imported build is current.
