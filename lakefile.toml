@@ -1,0 +1,7 @@
+name = "DeepThought"
+version = "0.1.0"
+defaultTargets = ["DeepThought"]
+
+[[lean_lib]]
+name = "DeepThought"
+roots = ["Worlds", "Conventions", "Tower", "DeepThought"]

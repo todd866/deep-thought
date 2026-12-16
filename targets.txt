@@ -1,0 +1,12 @@
+ParityPair.live
+ParityPair.vacuous
+ParityPair.flatEven
+ParityPair.flatOdd
+ParityPair.nestedA
+ParityPair.nestedB
+ParityPair.windowA
+ParityPair.windowB
+ParityPair.directA
+ParityPair.directB
+ParityPair.family
+ParityPair.bit
