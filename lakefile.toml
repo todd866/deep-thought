@@ -4,4 +4,4 @@ defaultTargets = ["DeepThought"]
 
 [[lean_lib]]
 name = "DeepThought"
-roots = ["Worlds", "Conventions", "Tower", "DeepThought"]
+roots = ["Worlds", "Conventions", "Tower", "Selection", "RegistrationHorizon", "Calibration", "Suspension", "DeepThought"]

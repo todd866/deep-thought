@@ -4,7 +4,89 @@
 
 Deep Thought studies the high-dimensional topology of mathematical structures. It sits alongside [nine-fourths](https://github.com/todd866/nine-fourths) (physics) and [42](https://github.com/todd866/42) (arts and social structures). The name comes from Douglas Adams. An answer can be perfectly correct while the question still needs work.
 
-We study two kinds of object side by side. One is a mathematical description of a system we observe. The other is a deliberately altered construction that keeps some of the same local laws. We ask which observations distinguish them, which choices of labels are arbitrary, and which collections of local descriptions can coexist.
+A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
+
+## Can two players lose a joint ability while each looks unchanged?
+
+[The magic square](models/SQUARE.md) gives a controlled test. With the measurements fixed, coupling a third register to the shared state can lower perfect play to two wins in three. Every local answer distribution stays the same. [Changing the strategy](models/REPLAN.md) recovers a quantum advantage whenever any two branch states in the register still overlap.
+
+## Can an answer change and change back?
+
+[One reversible excursion](models/REGISTRATION.md) changes yes to no and back to yes. Every carrier finishes where it started. A single comparison halfway through records the difference. If the measurement also overwrites the carriers, we can bound how much information must survive elsewhere for the whole process to remain reversible.
+
+## What can a faster decoder miss?
+
+[One sensor takes eight readings](models/ARRAY.md) on a reversible four-site ring. With the sensor fixed, the 256 starts produce just 16 distinct records. Move it one site halfway through and it distinguishes all 256 on the same ticks. For a pair of starts the fixed sensor confuses, the move restores all the statistical information about how often each is prepared.
+
+[Allow one report to be wrong](models/READ_ERRORS.md). At a slower cadence, twelve readings leave at most three possible starts per transcript, yet no nonconstant decision is guaranteed across all transcripts. A thirteenth reading can protect one bit or a whole four-bit snapshot, depending on how the reader chooses its site.
+
+[Allow the array itself to change](models/KICKS.md). Three adjacent copies of each symbol protect it for two ticks. At tick three two different messages can produce exactly the same final state. With the same number of copies, spacing them apart restores recovery at any chosen finite delay.
+
+## Can a single trace reveal high-dimensional structure?
+
+[Turn one input dial at a time](models/PHASE.md) and watch one output pointer. Even with countably many inputs, the complete trace determines the whole winding class of any continuous readout. Those windings set a sharp limit on how well **any** continuous readout in the class can resist simultaneous phase shifts. Yet a joint interaction can remain invisible throughout the scan and reverse the answer on a different input.
+
+If the readout respects multiplication, the same trace determines its value everywhere. The [finite checker](models/PHASE.md#try-an-ambiguous-record) tests which winding numbers fit noisy samples when the unwrapped motion is bounded.
+
+## What can a perfect score miss?
+
+[One real number can encode every phase in any finite test](models/ORBIT.md). On the full circle every continuous scalar encoder confuses two opposite phases. A finite scan bounds the noise needed to expose the problem. For a restricted set of starts, the question turns on which whole orbits the set contains.
+
+## Does a larger system hold steadier?
+
+[Four binary phase locks](models/LOCKS.md) can protect 16 patterns against a drive of 0.25 with total feedback 1. Eight can protect 256, but only up to 0.125 on each channel. If the disturbance moves the whole array together, one measured reference cancels it. In a single snapshot of eight binary phases, using one as a reference leaves 128 distinguishable patterns. Independent reading errors of 45° can make any two words look alike.
+
+[After the writer disconnects](models/RETENTION.md), a connected memory with recurrent invertible dynamics can lose any pair of marks under small repeated errors. Another invertible memory holds a bit indefinitely under errors up to 1/4. The difference is recurrence. A finite checker emits Lean proofs for individual pairs.
+
+## Can a reversible system write a record?
+
+[One circular dial](models/COMMIT.md) starts at a known position and moves continuously in response to an unknown direction. A single final reading must confuse some pair of opposite inputs. Two readings suffice. Let the pointer tilt out of the plane and a single reading suffices again. All three experiments keep the input intact.
+
+Give the same dial access to a sequence of hidden directions. After 2N + 1 exact readings our protocol recovers exactly N directions. Every finite record still leaves an infinite torus of possibilities. The entire infinite record identifies the initial state.
+
+## How much topology can one record hide?
+
+Two readings start at 7 and −3. Watch just their signs. The second turns positive at tick two and both stay positive forever. In [one reversible system](models/SCATTER.md), the initial states consistent with that record contain a copy of **every separable metric space**. They share the same exact visible past and the same total squared amplitude. Every future reading stays at least 1/5 from zero.
+
+Recording the actual values reveals one real parameter per tick in the constructed family. Even then, for each such history, fixing the initial cell budgets leaves [exactly a Cantor space of possibilities](models/ScatterExact.lean). Each hidden cell has one independent sign that the instruments never see.
+
+### Can the hidden loops actually unwind?
+
+Keep the exact history and the same total squared amplitude. [Measure each incoming and outgoing pair together](models/PAIRS.md). One exact scan leaves an infinite torus with an independent winding count for every pair. Repeat the scan one tick later and an exact match to the reference leaves only binary choices. Give the second scan any positive uniform absolute error allowance and infinitely many independent windings survive.
+
+[Give both scans the same error allowance](models/PRECISION.md). At one pair, a full turn is impossible below 15/1024, possible and protected from 15/1024 up to 1/32, and continuously shrinkable at 1/32. The infinitely many distant windings in the previous experiment can unwind together once both allowances are positive.
+
+[Try a contradictory scan](models/PAIR-AUDIT.md). Every proper subset of the readings has a complete reversible explanation. All of them together have none. The checker finds the conflicting measurements and tests how much error would allow them to coexist.
+
+### What if we know only the total budget?
+
+Keep both exact readings for all past and future ticks. [The record itself sets a minimum budget](models/INVERSE.md). At that minimum the complete state is unique. At any higher total, the compatible set is contractible and still contains a copy of every separable metric space. In the dial experiment, measuring the squared amplitudes of the first N incoming cells splits the possibilities into exactly 2ᴺ connected pieces. Fixed absolute measurement error eventually allows distant signs to change continuously.
+
+[Try the finite checker](models/INVERSE.md#try-a-short-record) to find the first impossible tick, the minimum squared amplitude and the range of exact next readings.
+
+## Can a perfect record miss a topological difference?
+
+**Yes, even with bounded speeds.** In [a system of coupled rotor inputs](models/CYCLES.md), each ring stores a sign in its closing connection. Watch the horizontal position of every rotor, continuously and exactly, during one specified experiment. All sign choices give the same record and use the same finite kinetic energy. Observe the vertical position at a chosen time and the sign appears.
+
+Changing one sign changes which inputs give the same response. Lean proves that even an arbitrary continuous, invertible change of input coordinates with continuous inverse cannot make these partitions match. The distinction concerns the full response to possible experiments. One perfect record need never expose it.
+
+At fixed measurement error the [number of readable signs](models/CYCLES.md#how-many-signs-does-a-longer-record-reveal) depends on how fast the rings run. One schedule reveals at most one more sign when the observation window doubles. Slowing the early rings to a common rate lets any chosen finite number appear together, without increasing kinetic energy.
+
+## How much winding can an irreversible record hide?
+
+Fix a continuous sensor and any positive tolerance. In [a countable system of reversible rotors](models/README.md#an-entire-history-at-finite-resolution), **uncountably many different winding patterns can stay within that tolerance for all time**. All use the same finite energy under a specified drive. Changing a rotor's direction or renaming the rotors cannot explain the differences. A sensor aimed at a chosen rotor can reveal the hidden bit.
+
+Even for one rotor, [a finite adaptive test](models/README.md#one-rotor-without-a-grid) gives no upper bound on winding if each binary reading clears its threshold. A known range changes the answer. Ten suitably chosen readings can recover one of 1,024 consecutive values. These are theorems about an observation model. The physical cost of the apparatus remains open.
+
+## A smooth twist that every separate loop misses
+
+Imagine choosing a clock face at every point of a square whose opposite sides are glued. Crossing the horizontal seam rotates the hand by a whole turn times the height. Crossing the vertical seam leaves it alone. The corner rules agree. Along each smooth closed trip we can choose a smooth hand that obeys those rules. Yet no single continuous choice works everywhere.
+
+[Lean checks the seam equations](models/TorusTwist.lean) and their higher-dimensional versions. The difference is the order of the choices. Giving each trip its own solution is weaker than finding one solution that serves every trip.
+
+## What grows with the observation window?
+
+The physical population, the number of constraints that register together, and the independent variations visible in a record can grow at different rates. We study all three. In [one exact model](RegistrationHorizon.lean), doubling the number of fresh attempts buys one additional relative bit at median reliability. In [another](models/HorizonCounts.lean), individual visits have exactly the same distribution but repetitions buy no extra depth. [The smooth examples](models/README.md) show what can remain hidden even with an entire time history.
 
 ## An experiment in four dimensions
 
@@ -22,11 +104,14 @@ The difference is **where the two defects can cancel**. With the seam closed on 
 
 The suspensions are singular. Their face counts match, but some vertex links differ. [The atlas](atlas/README.md) describes the construction and controls. Python builds the complexes and computes homology. Lean checks the resulting incidence equations, assignments and obstructions. The translation from a triangulation to those equations is tested separately.
 
-## Three ways to explore
+## Further questions
 
 | Question | Start here |
 |---|---|
 | Can local labels agree globally? | [Worlds.lean](Worlds.lean) proves cancellation and invariance under changes of labels. [Conventions.lean](Conventions.lean) connects partitions, gluing and reversible two-phase dynamics. |
+| Which further measurements do the observations determine? | [Calibration.lean](Calibration.lean) proves that a parity is identifiable in a feasible world exactly when every change preserving the observations preserves that parity. The [solver](atlas/calibration.py) returns a certificate or a pair of witnesses. |
+| What survives a change in dimension? | [Suspension.lean](Suspension.lean) proves that lifting a parity system and its query through any finite number of suspensions preserves every possible answer. |
+| Can the training record identify which rule was chosen? | [Selection.lean](Selection.lean) proves a finite symmetry test. If relabelling permutes the starting states, preserves the record and translates the selected label, every label occurs equally often even after filtering on that record. |
 | Can every finite test pass even if no global object exists? | [Tower.lean](Tower.lean) proves an exact criterion for a countably infinite family and shows what changes when the state space is completed. |
 | Does a Lean theorem have any inputs? | [DeepThought.lean](DeepThought.lean) examines elaborated binder types, opens nested structures, and checks certificates for witnesses or contradictions. [The benchmark](BENCHMARK.md) compares approaches on matched examples. |
 
@@ -41,7 +126,7 @@ With Lean 4.36.0 through Elan and Python 3.10 or later, run from the repository 
 python3 atlas/atlas.py --max-dim 4 --certificates
 ```
 
-The core uses Lean and the Python standard library. The test script checks the proofs, exercises the detector, runs six groups of atlas controls and three scanner regressions, generates twelve Lean examples in `.build/Atlas.lean` and checks them. Inspect `.build/results.json` for the five conflicting sets of laws and seven positive controls. A normal Lake build covers the library alone.
+The core uses Lean and the Python standard library. The test script checks the proofs, exercises the detector, tests the atlas and calibration solver and three scanner regressions, generates twelve Lean examples in `.build/Atlas.lean` and checks them. Inspect `.build/results.json` for the five conflicting sets of laws and seven positive controls. A normal Lake build covers the library alone.
 
 To read a trusted, already compiled Lean project with a matching toolchain, run the following after building that project in its own checkout.
 

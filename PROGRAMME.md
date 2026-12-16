@@ -36,8 +36,20 @@ A prospective experiment should use the following order.
 
 If the apparent topological advantage disappears under those controls, narrow the claim. If success depends on a particular truncation, there is no demonstrated infinite-dimensional limit. No observation of our universe or new classification theorem is claimed by the synthetic examples.
 
+## What does a stable sign actually establish?
+
+The [reversible line](models/SCATTER.md) separates three claims. A strict initial majority can become permanent agreement. A controller can also encode any infinite sign sequence at vanishing margins. Finally a finite loop can mimic agreement for an arbitrarily long window and then break it. Each experiment supplies the sign test. None explains why a physical system maintains a reader for that test.
+
+For a proposed code, vary the reader, the precision and the return path separately. Compare the entire set of possible hidden states before and after each change. A space embedded in that set gives a lower bound on the possible complexity. An exact classification also requires an argument that the construction exhausts the alternatives. On the line, [classifying the same exact history](models/INVERSE.md) with a total budget alone gives a contractible space whenever the total exceeds the minimum. Adding all the incoming cell budgets in the dial experiment leaves a Cantor space. The distinction survives some measurement errors and disappears under others.
+
 ## Related work
 
 The tetrahedral parity example is a Tseitin contradiction on its dual graph. [CSLib Frontier](https://www.cslib.io/cslib-frontier/CslibFrontier/Logics/Propositional/Tseitin.html) formalises the graph result. [Dinur, Filmus, Harsha and Tulsiani](https://doi.org/10.4230/LIPIcs.ITCS.2021.38) study cohomological parity instances and lower bounds for Sum-of-Squares. [Ó Conghaile](https://doi.org/10.4230/LIPIcs.MFCS.2022.75) studies cohomological refinements of local consistency. Our finite solver uses ordinary elimination over F₂. A lower bound for a particular hierarchy does not imply a lower bound for Lean.
 
 One sharp control is already proved in `Conventions.uniform_pulse_iff`. Start from a solution of a nonempty system with d+1 terms per law. Flip every variable at once. The assignment remains a solution exactly when d is odd. This is a local arity effect. It does not depend on the global topology and therefore cannot count as evidence for a topological selection mechanism.
+
+## The boundary of a coherent system
+
+Let the observation period help define the system. Fix the candidate assemblies, observer, alignment test, required dwell and reliability before measuring reach. At horizon T, which assemblies can register together, which can register again, and how many independent choices survive? Report size, the number of independent constraints, and any covariance-based estimate separately. A larger set of histories has more room for variation. A specific dynamical law may still restrict those histories to a small family.
+
+For each proposed reading of a proof, name the observations, the prediction and the allowed interventions. Seek two smooth systems with identical records and different predictions. If they exist, identify an additional observation that distinguishes them. In dynamics, check behaviour away from the observed trajectory and under perturbations. In topology, check whether separately valid local choices can coexist. In physics, specify the source, equations of motion, boundary conditions and units before identifying a mathematical effect with a force.

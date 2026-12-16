@@ -38,3 +38,20 @@ Witness size counts true variables. Obstruction size counts equations. The const
 ## Lean boundary
 
 Run `./test.sh` from the root to translate these twelve systems into Lean namespace declarations and replay the certificates. [emit.py](emit.py) assigns each codimension-one face a natural number. Each `World` stores a function on natural numbers, so variables outside that finite index set are unconstrained. Counts of assignments refer only to the represented coordinates. The compiler checks each witness by reduction and each contradiction via the general theorem [Worlds.obstruction](../Worlds.lean). The program proving the theorem never invokes the Python solver. The identification of simplices, the topology of the spaces and the Betti numbers are computed outside Lean.
+
+## What else can we infer?
+
+Give each variable a bit position. A mask selects the positions whose XOR is read. For example, the two rows 3 and 6 compare adjacent positions in a three-bit path. Their XOR gives row 5, the difference between the endpoints.
+
+```sh
+echo '{"width":3,"rows":[3,6],"rhs":[1,0],"target":5}' | python3 -B atlas/calibration.py
+echo '{"width":3,"rows":[3,6],"rhs":[1,0],"target":1}' | python3 -B atlas/calibration.py
+```
+
+The first query is fixed at one. The second asks for a single mark, and two compatible assignments give opposite answers. The solver returns one of three certificates.
+
+* `determined` gives an assignment and a mask of source rows whose XOR yields the requested measurement and its value.
+* `ambiguous` gives two assignments and their XOR, a change invisible to the observations.
+* `inconsistent` gives a source mask whose XOR yields the impossible equation 0 = 1. Checking this first avoids calling any answer unique by vacuity.
+
+[Calibration](../Calibration.lean) proves the criterion in terms of invisible changes. [Suspension](../Suspension.lean) proves a dimension-independent result. Make two cones over every top cell. Give one cone the old right side, the other zero. Each cone reads its own copy of the old boundary and the same new variable on the shared base. Query the XOR of the two copies. Adding the cone equations cancels the shared variable. Conversely any original solution extends by putting zeros on the other copy and on all shared bases. Thus every attainable answer survives, in both directions, through any finite sequence of these lifts. Arbitrary new queries need separate analysis.

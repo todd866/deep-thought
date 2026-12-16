@@ -3,10 +3,12 @@ set -eu
 cd "$(dirname "$0")"
 mkdir -p .build
 export LEAN_PATH=.build
-for file in Worlds Conventions Tower DeepThought Bench; do
+for file in Worlds Conventions Tower Selection RegistrationHorizon Calibration Suspension DeepThought Bench; do
   lean -j1 -DwarningAsError=true -o ".build/$file.olean" "$file.lean"
 done
 lean -j1 -DwarningAsError=true tests/Guard.lean
+lean -j1 -DwarningAsError=true tests/Selection.lean
+lean -j1 -DwarningAsError=true tests/Calibration.lean
 {
   echo 'import DeepThought
 import Bench
@@ -17,6 +19,7 @@ run_meta do'
 lean -j1 .build/Check.lean > .build/bench.log || { cat .build/bench.log; exit 1; }
 python3 -B tests/score.py "$@"
 python3 -B -m unittest discover -s atlas -v
+python3 -B -m unittest discover -s models -v
 python3 -B -m unittest discover -s tests -v
 python3 -B atlas/emit.py > .build/Atlas.lean
 lean -j1 -DwarningAsError=true .build/Atlas.lean
