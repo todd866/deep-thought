@@ -52,3 +52,5 @@ The projections distinguish the selected classes. A different selection of the s
 For three disconnected blocks, choosing one jump and two edges gives $3\cdot2\cdot2=12$ intervals $[3,4)$ in degree three. Three jumps give a degree-three interval $[4,6)$. The [tests](test_square_scale.py) also compare the inclusion formula against direct matrices for all two-block mixtures in degrees one to three at every distinct pair of positive radii through four. The all-degree fold is a written proof.
 
 [Observation time](SQUARE_TIME.md) gives a different comparison. At fixed radius, a longer record projects onto an earlier one. Two equal forecasts can agree on nine earlier loops yet allow nine versus six of them to lift.
+
+[Lean](SquareFold.lean) checks the mixed distance inequality, integer radius scaling and inverse maps on images conditional on the stated factorisation. The homotopy and passage to homology are written arguments above.

@@ -80,3 +80,5 @@ Two controls limit what a long record can certify.
 ## Reproduce
 
 Run `python3 -B models/scatter_check.py` for exact rational comparisons through the first return and rewind. Run `python3 -B -m unittest discover -s models -p 'test_scatter*.py'` for the controls. The [model checks](README.md#checks) build the Lean proofs and audit their axioms.
+
+The [nonlinear phase gate](SQUARE_BATH.md) uses the same queue geometry to realize any continuous visible response bounded by half the input norm. It gives a two-sided bound on integrated visible amplitude and a finite-ring echo.

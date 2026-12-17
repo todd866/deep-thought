@@ -59,3 +59,5 @@ These are predictions for a specified preparation and measurement plan. With bot
 For a test of strategic capacity, prepare matched pairs, vary only the coupling to the third register and compare their joint score before and after reversal. Retain the individual answer distributions as controls. To study an incentive, specify who can enact or reverse that coupling, what it costs and what each stands to gain. The cooperative game alone supplies no such incentive. It also supplies no mechanism selecting a spacetime dimension.
 
 [A clue about the current row](SQUARE_ADVICE.md) gives a classical simulation of the full ideal answer law. The message can appear independent of every visible variable jointly. Replacing it with independent randomness restores the classical ceiling.
+
+[A four-setting phase scan](SQUARE_SCAN.md) distinguishes an unread copy from a reversible phase offset even when all the original joint answer probabilities coincide.

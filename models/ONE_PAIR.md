@@ -68,19 +68,12 @@ Fix Bob's projective plans and optimize Alice's replies one row at a time. The a
 Let $k$ count how many Bob entries in a given row vary. After conditioning on each of Alice's outcomes, the remote qubit has a Bloch vector of length at most one. The weighted mean of these vectors is zero because the initial remote state is maximally mixed. A varying Bob entry with direction $b$ thus has conditional expectation $b\cdot v$ for conditional vector $v$. Fixed entries have expectation equal to their sign.
 
 * **Zero.** A deterministic best reply suffices.
-* **One.** Matching both fixed entries forces a unique sign for the remaining entry. Always playing this triple scores two in expectation. For any conditional state this triple scores at least one. Any other legal triple sacrifices at least one fixed match, so scores at most one. This case alone costs at least one unit of correlation, capping the total at eight.
+* **One.** Matching both fixed entries forces a unique sign for the remaining entry. Always playing this triple scores two in expectation. For any conditional state this triple scores at least one. Any other legal triple sacrifices at least one fixed match, so scores at most one. This case alone costs at least one unit of correlation, capping the total at eight before accounting for the other rows.
 * **Two.** Match the fixed entry. The other signs must have some product $\eta$ and give a contribution at most $\|b_1+\eta b_2\|$. Missing the fixed entry scores at most $-1+2=1$ in total. Measuring along the transposed direction of that signed sum and choosing opposite replies on opposite outcomes attains $1+\|b_1+\eta b_2\|$ on the Bell pair. If the sum is zero either direction works.
 
 If none of the rows has three varying entries, these replacements give a projective optimum against Bob. Otherwise each Bob column contains a varying entry, hence exactly two. The total number of varying entries is six. The row counts must be $(3,2,1)$ or $(3,3,0)$ up to order. The first case already loses a unit.
 
-For a fully varying row, let $s$ run over the four legal triples. Set $w_s=\sum_j s_j b_j$. If Alice announces $s$ with probability $p_s$ leaving Bob in conditional state $v_s$, the row correlation is $\sum_s p_s w_s\cdot v_s$. Subtract the weighted mean of the $w_s$ without changing the result. Weighted Cauchy–Schwarz bounds its square by
-
-$$
-\frac12\sum_{s,t}p_sp_t\|w_s-w_t\|^2
-\le 8\left(1-\sum_s p_s^2\right)\le6 .
-$$
-
-Distinct legal triples differ in two signs, so their vector distance is at most four. Thus $(3,3,0)$ gives at most $2\sqrt6+3<8$. These two exceptional patterns cannot beat even the classical optimum. In either orientation, the player restricted to projective measurements can also use arbitrary classical randomness. Conditioning on those random tapes only enlarges the other player's options.
+For a fully varying row the [enclosing ball calculation](SQUARE_PLANE.md) bounds the correlation by two, attained exactly for coplanar directions. Thus $(3,2,1)$ gives at most $2+3+2=7$ and $(3,3,0)$ gives at most $2+2+3=7$. Both patterns are bounded by the classical optimum of $8/9$. In either orientation, the player restricted to projective measurements can also use arbitrary classical randomness. Conditioning on those random tapes only enlarges the other player's options.
 
 This one-sided extension is a mathematical argument outside Lean. The [two-sided argument](QUBIT.md) uses a different reduction to bound general qubit measurements on both sides.
 

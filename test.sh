@@ -6,6 +6,7 @@ export LEAN_PATH=.build
 for file in Worlds Conventions Tower Selection RegistrationHorizon Calibration Suspension DeepThought Bench; do
   lean -j1 -DwarningAsError=true -o ".build/$file.olean" "$file.lean"
 done
+lean -j1 -DwarningAsError=true atlas/Clockless.lean
 lean -j1 -DwarningAsError=true tests/Guard.lean
 lean -j1 -DwarningAsError=true tests/Selection.lean
 lean -j1 -DwarningAsError=true tests/Calibration.lean
