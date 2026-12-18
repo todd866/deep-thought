@@ -402,5 +402,283 @@ theorem prefixUnbounded {P : ℕ → ℝ → Prop} (pair : pairedReturns P)
   have t : |z-j*rate| ≤ 2*bound := abs_le.mpr (by constructor <;> linarith)
   linarith
 
+/-- L i and R j count the nearest i symbols before and j symbols after
+a distinguished site. The two completions have values h and h+1 there. -/
+def crossing (L R : ℕ → ℝ) (h : ℝ) (k : ℕ) (c : ℝ) : Prop :=
+  (k = 0 ∧ c = 0) ∨ ∃ i j : ℕ, k = i+1+j ∧
+    (c = L i+h+R j ∨ c = L i+h+R j+1)
+
+/-- A single occurrence of each crossing count in each tail suffices.
+The return positions do not have to coincide or repeat periodically. -/
+theorem crossingPairs {L R : ℕ → ℝ} {h : ℝ}
+    (back : ∀ k c, crossing L R h k c → ∃ i, L (i+k) - L i = c)
+    (ahead : ∀ k c, crossing L R h k c → ∃ j, R (j+k) - R j = c) :
+    pairedReturns (crossing L R h) := by
+  intro k c block
+  obtain ⟨i,a⟩ := back k c block
+  obtain ⟨j,b⟩ := ahead k c block
+  refine ⟨i+k+1+j, by omega, L (i+k)+h+R j, ?_⟩
+  intro v hv
+  constructor
+  · refine Or.inr ⟨i+k,j+k,by omega,?_⟩
+    rcases hv with e|e
+    · left; linarith
+    · right; linarith
+  · refine Or.inr ⟨i,j,by omega,?_⟩
+    rcases hv with e|e
+    · left; linarith
+    · right; linarith
+
+/-- Every observed sequence carrying the two completions inherits drift. -/
+theorem crossingDrift {L R : ℕ → ℝ} {h : ℝ} (C : ℕ → ℝ)
+    (back : ∀ k c, crossing L R h k c → ∃ i, L (i+k) - L i = c)
+    (ahead : ∀ k c, crossing L R h k c → ∃ j, R (j+k) - R j = c)
+    (seen : ∀ i j, ∀ v : ℝ, v = L i+h+R j ∨ v = L i+h+R j+1 →
+      ∃ t, C (t+(i+1+j)) - C t = v)
+    (rate bound : ℝ) : ∃ n : ℕ, bound < |C n - n*rate| := by
+  refine prefixUnbounded (crossingPairs back ahead) (Or.inl ⟨rfl,rfl⟩)
+    C ?_ rate bound
+  intro k c block
+  rcases block with ⟨rfl,rfl⟩ | ⟨i,j,rfl,hc⟩
+  · exact ⟨0,by simp⟩
+  · exact seen i j c hc
+
+/-- Prefix counts for the parity of the power of two dividing the index. -/
+def dyadic : ℕ → ℝ
+  | 0 => 0
+  | n+1 => (((n+1)/2 : ℕ) : ℝ) - dyadic ((n+1)/2)
+termination_by n => n
+decreasing_by omega
+
+theorem halfCount (n : ℕ) : dyadic n = ((n/2 : ℕ) : ℝ) - dyadic (n/2) := by
+  cases n with
+  | zero => simp [dyadic]
+  | succ n => rw [dyadic]
+
+theorem binaryCount (n : ℕ) :
+    dyadic (n+1) - dyadic n = 0 ∨ dyadic (n+1) - dyadic n = 1 := by
+  induction n using Nat.strong_induction_on with
+  | ind n ih =>
+    rw [halfCount (n+1), halfCount n]
+    by_cases h : (n+1)/2 = n/2
+    · left; rw [h, sub_self]
+    · have e : (n+1)/2 = n/2+1 := by omega
+      rw [e, Nat.cast_add, Nat.cast_one]
+      rcases ih (n/2) (by omega) with b|b
+      · right; linarith
+      · left; linarith
+
+def alternate : ℕ → ℕ
+  | 0 => 0
+  | k+1 => 4 * alternate k + 1
+
+theorem dyadicTwice (n : ℕ) : dyadic (2*n) = n - dyadic n := by
+  rw [halfCount (2*n), show 2*n/2 = n by omega]
+
+theorem alternatingError (k : ℕ) :
+    3 * dyadic (alternate k) = (alternate k : ℝ) - k := by
+  induction k with
+  | zero => simp [alternate,dyadic]
+  | succ k ih =>
+    rw [alternate, halfCount (4*alternate k+1),
+      show (4*alternate k+1)/2 = 2*alternate k by omega, dyadicTwice]
+    push_cast
+    linarith
+
+theorem dyadicDrift (rate bound : ℝ) : ∃ n : ℕ, bound < |dyadic n - n*rate| := by
+  obtain ⟨k,hk⟩ := exists_nat_gt (3*bound)
+  by_contra! bad
+  have a := (abs_le.mp (bad (alternate k))).1
+  have b := (abs_le.mp (bad (2*alternate k))).2
+  rw [dyadicTwice] at b
+  push_cast at b
+  linarith [alternatingError k]
+
+/-- Start with the repeating word 010, then interleave zeros and complement. -/
+def cycleCount : ℕ → ℕ → ℝ
+  | 0, n => (((n+1)/3 : ℕ) : ℝ)
+  | k+1, n => ((n/2 : ℕ) : ℝ) - cycleCount k (n/2)
+
+theorem cyclePeriod (k n : ℕ) :
+    cycleCount k (n+3*2^k) = cycleCount k n + ((2^k : ℕ) : ℝ) := by
+  induction k generalizing n with
+  | zero =>
+    simp only [cycleCount, pow_zero]
+    rw [← Nat.cast_add]
+    apply congrArg (fun j : ℕ => (j : ℝ))
+    omega
+  | succ k ih =>
+    rw [cycleCount, cycleCount, pow_succ,
+      show (n+3*(2^k*2))/2 = n/2+3*2^k by omega, ih]
+    push_cast
+    ring
+
+theorem cycleAgreement (k n : ℕ) (hn : n < 5*2^k) :
+    cycleCount k n = dyadic n := by
+  induction k generalizing n with
+  | zero =>
+    simp only [pow_zero] at hn
+    have : n ≤ 4 := by omega
+    interval_cases n <;> norm_num [cycleCount, dyadic]
+  | succ k ih =>
+    rw [pow_succ] at hn
+    rw [cycleCount, halfCount n, ih (n/2) (by omega)]
+
+/-- A shift of length p divisible by three fails the prefix identity by 5p/3. -/
+theorem cycleObstruction (p : ℕ) (hp : 0 < p) (div : 3 ∣ p) :
+    ∃ n : ℕ, 3*n ≤ 2*p ∧ dyadic (p+n) ≠ dyadic p + dyadic n := by
+  induction p using Nat.strong_induction_on with
+  | ind p ih =>
+    by_cases he : p = 2*(p/2)
+    · obtain ⟨n,b,d⟩ := ih (p/2) (by omega) (by omega) (by omega)
+      refine ⟨2*n,by omega,?_⟩
+      rw [he, ← mul_add, dyadicTwice, dyadicTwice, dyadicTwice, Nat.cast_add]
+      intro e
+      exact d (by linarith)
+    · have e : dyadic (p+2) = dyadic (p+1) := by
+        rw [halfCount (p+2), halfCount (p+1), show (p+2)/2 = (p+1)/2 by omega]
+      by_cases a : dyadic (p+1) = dyadic p + dyadic 1
+      · refine ⟨2,by omega,?_⟩
+        rw [e,a]
+        norm_num [dyadic]
+      · exact ⟨1,by omega,a⟩
+
+theorem cycleLimit (C : ℕ → ℝ) (p N : ℕ) (hp : 0 < p) (div : 3 ∣ p)
+    (periodic : ∀ n, C (p+n) = C p + C n)
+    (agrees : ∀ n, n ≤ N → C n = dyadic n) : 3*N < 5*p := by
+  obtain ⟨n,h,d⟩ := cycleObstruction p hp div
+  by_contra! b
+  apply d
+  rw [← agrees (p+n) (by omega), ← agrees p (by omega), ← agrees n (by omega), periodic]
+
+def digit (n : ℕ) := dyadic n - dyadic (n-1)
+
+theorem oddDigit (n : ℕ) (h : n%2 = 1) : digit n = 0 := by
+  unfold digit
+  rw [halfCount n, halfCount (n-1), show (n-1)/2 = n/2 by omega, sub_self]
+
+theorem evenDigit (n : ℕ) (h : 0 < n) : digit (2*n) = 1 - digit n := by
+  unfold digit
+  rw [dyadicTwice, halfCount (2*n-1), show (2*n-1)/2 = n-1 by omega,
+    Nat.cast_sub h, Nat.cast_one]
+  ring
+
+/-- Two disjoint pairs disagree under any shorter candidate period. -/
+theorem twoConflicts (k p : ℕ) (hp : 0 < p) (div : 3 ∣ p) (small : p < 3*2^k) :
+    ∃ i j : ℕ, 0 < i ∧ i < j ∧ i+p ≠ j ∧ j+p ≤ 5*2^k ∧
+      digit i ≠ digit (i+p) ∧ digit j ≠ digit (j+p) := by
+  induction k generalizing p with
+  | zero => simp only [pow_zero] at small; omega
+  | succ k ih =>
+    rw [pow_succ] at small ⊢
+    by_cases e : p = 2*(p/2)
+    · obtain ⟨i,j,a,b,c,d,f,g⟩ := ih (p/2) (by omega) (by omega) (by omega)
+      refine ⟨2*i,2*j,by omega,by omega,by omega,by omega,?_,?_⟩
+      · rw [e, ← mul_add, evenDigit i a, evenDigit (i+p/2) (by omega)]
+        exact fun t => f (by linarith)
+      · rw [e, ← mul_add, evenDigit j (by omega), evenDigit (j+p/2) (by omega)]
+        exact fun t => g (by linarith)
+    · refine ⟨2,6,by omega,by omega,by omega,by omega,?_,?_⟩
+      · rw [oddDigit (2+p) (by omega)]
+        norm_num [digit,dyadic]
+      · rw [oddDigit (6+p) (by omega)]
+        norm_num [digit,dyadic]
+
+theorem oneErrorLimit (k p : ℕ) (hp : 0 < p) (div : 3 ∣ p)
+    (out : ℕ → ℝ) (periodic : ∀ n, 0 < n → out (n+p) = out n)
+    (bad : ℕ) (agrees : ∀ n, 0 < n → n ≤ 5*2^k → n ≠ bad → out n = digit n) :
+    3*2^k ≤ p := by
+  by_contra! small
+  obtain ⟨i,j,a,b,c,d,f,g⟩ := twoConflicts k p hp div small
+  have hit (n : ℕ) (u : 0 < n) (v : n+p ≤ 5*2^k) (h : digit n ≠ digit (n+p)) :
+      n = bad ∨ n+p = bad := by
+    by_contra! miss
+    apply h
+    rw [← agrees n u (by omega) miss.1, ← agrees (n+p) (by omega) v miss.2, periodic n u]
+  have l := hit i a (by omega) f
+  have r := hit j (by omega) d g
+  omega
+
+/-- Doubling both probes preserves disagreement of their bits. -/
+theorem scaledConflict (k a b : ℕ) (ha : 0 < a) (hb : 0 < b)
+    (d : digit a ≠ digit b) : digit (2^k*a) ≠ digit (2^k*b) := by
+  induction k with
+  | zero => simpa
+  | succ k ih =>
+    rw [pow_succ', mul_assoc, mul_assoc, evenDigit _ (by positivity),
+      evenDigit _ (by positivity)]
+    exact fun e => ih (by linarith)
+
+/-- Cover every odd multiple of three by a difference between two short grids. -/
+theorem gridWitness (k K t r : ℕ) (pos : 0 < K) (res : r = 3 ∨ r = 9) :
+    ∃ i j : ℕ, i < K ∧
+      2^k*(12*i+2) + 2^k*(12*t+r) = 2^k*(12*K*j+(r+2)) ∧
+      digit (2^k*(12*i+2)) ≠ digit (2^k*(12*K*j+(r+2))) := by
+  have cover : ∃ i j : ℕ, i < K ∧ t+i = K*j := by
+    have m := Nat.mod_lt t pos
+    have e := Nat.mod_add_div t K
+    by_cases h : t%K = 0
+    · exact ⟨0,t/K,pos,by omega⟩
+    · refine ⟨K-t%K,t/K+1,by omega,?_⟩
+      rw [Nat.mul_add, Nat.mul_one]
+      omega
+  obtain ⟨i,j,hi,e⟩ := cover
+  refine ⟨i,j,hi,?_,?_⟩
+  · rw [← mul_add, mul_assoc 12 K j, ← e]
+    ring
+  · apply scaledConflict k _ _ (by omega) (by omega)
+    rw [show 12*i+2 = 2*(6*i+1) by omega, evenDigit _ (by omega),
+      oddDigit (6*i+1) (by omega), oddDigit (12*K*j+(r+2)) (by
+        rw [mul_assoc 12 K j]
+        omega)]
+    norm_num
+
+/-- A long wait can reduce the number of observations to two. -/
+theorem commonShift {p L : ℕ} (hp : p ∣ L) (hl : 0 < L)
+    (out : ℕ → ℝ) (per : ∀ i, 0 < i → out (i+p) = out i) :
+    out L ≠ digit L ∨ out (2*L) ≠ digit (2*L) := by
+  have repeatP (n : ℕ) : out (L+p*n) = out L := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Nat.mul_succ, ← add_assoc, per _ (by omega), ih]
+  obtain ⟨n,h⟩ := hp
+  have e := repeatP n
+  rw [← h, ← two_mul] at e
+  by_contra! m
+  rw [evenDigit L hl] at m
+  rcases binaryCount (L-1) with b|b <;>
+    rw [Nat.sub_add_cancel hl] at b <;> unfold digit at m <;> linarith
+
+/-- Distinct delays visible through a periodic binary sampling mask.
+Encode each delay by two active residues and the carry from their sum. -/
+theorem maskCapacity (A D : Finset ℕ) (h T : ℕ)
+    (hits : ∀ d ∈ D, ∃ x : ℕ, x+d ≤ T ∧ x%h ∈ A ∧ (x+d)%h ∈ A) :
+    D.card ≤ A.card * A.card * (T/h+1) := by
+  let decode : (ℕ × ℕ) × ℕ → ℕ := fun z => z.1.2 + h*z.2 - z.1.1
+  have cover : D ⊆ ((A ×ˢ A) ×ˢ range (T/h+1)).image decode := by
+    intro d hd
+    obtain ⟨x,t,u,v⟩ := hits d hd
+    have b : (x%h+d)/h ≤ T/h :=
+      Nat.div_le_div_right (le_trans (Nat.add_le_add_right (Nat.mod_le x h) d) t)
+    refine mem_image.mpr ⟨((x%h,(x+d)%h),(x%h+d)/h),
+      mem_product.mpr ⟨mem_product.mpr ⟨u,v⟩,mem_range.mpr (by dsimp; omega)⟩,?_⟩
+    change (x+d)%h + h*((x%h+d)/h) - x%h = d
+    have eq := Nat.mod_add_div (x%h+d) h
+    rw [Nat.mod_add_mod] at eq
+    omega
+  calc
+    D.card ≤ _ := card_le_card cover
+    _ ≤ ((A ×ˢ A) ×ˢ range (T/h+1)).card := card_image_le
+    _ = _ := by simp [card_product]
+
+/-- Reading at residue zero catches periods divisible by the mask cycle. -/
+theorem zeroResiduePair (k t : ℕ) :
+    digit (2^k*2) ≠ digit (2^k*2 + 2^k*(2*t+1)) := by
+  rw [← mul_add]
+  apply scaledConflict k _ _ (by omega) (by omega)
+  rw [oddDigit (2+(2*t+1)) (by omega)]
+  norm_num [digit,dyadic]
+
 end
 end DeepThought.PhaseEcho

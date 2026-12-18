@@ -141,3 +141,7 @@ The scanner imports compiled modules, which can run code. Use only trusted proje
 For the outer telescope of `∀ x, H x → C x`, the detector asks whether it can prove `∀ x, H x → False` or exhibit arguments that refute that claim. It never needs to inspect how the original proof was written. A theorem over an empty domain remains valid. Intentional impossibility theorems are useful.
 
 A witness establishes one joint input. It leaves open whether every parameter value works, the conclusion is informative, the formalisation captures its intended meaning, or a physical system ever reaches that input. Failed search is **unknown**.
+
+## License
+
+Code and proofs: [Apache 2.0](LICENSE).

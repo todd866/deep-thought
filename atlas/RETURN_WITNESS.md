@@ -72,3 +72,6 @@ The numbers certify the generated bits. Floating-point generation is
 not an exact orbit proof. [Tests](test_return_witness.py) check all
 seven-bit words for small witnesses, malformed inputs and the two
 20,000-bit records.
+
+[Dyadic records](DYADIC_RECORD.md) reduce the premise to one recurrent
+site with two completions and give an explicit unbounded binary example.
