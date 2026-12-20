@@ -45,7 +45,7 @@ With the repository Lean version and Mathlib on LEAN_PATH, run from the reposito
 ```sh
 python3 -B atlas/lens.py
 python3 -B atlas/emit_lens.py | cmp - atlas/Lens.lean
-python3 -B -m unittest discover -s atlas
+sh atlas/check-tests.sh
 lean -j1 -DwarningAsError=true atlas/Lens.lean
 ```
 

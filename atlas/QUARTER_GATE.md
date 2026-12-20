@@ -594,13 +594,43 @@ values, not a single bit.
 
 [QuarterPrior](QuarterPrior.lean) proves the abstract counting bound,
 attainment for k ≤ m, and adaptive success given the stated observation
-properties. The wheel realisation and noise margin are paper derivations.
+properties. [QuarterCue](QuarterCue.lean) verifies those scores for the
+actual wheel matrices, including arbitrary real fixed sample times.
+It proves continuity of the angle and its endpoints, which differ by
+2πb. The speed and numerical noise bounds remain paper derivations.
 The Python test checks a finite grid. This prior restricts possible
 histories, unlike the unrestricted worst-case result above.
+
+### A sharp noise boundary for two observations
+
+For m ≥ 3 and adversarial errors in closed Frobenius balls, perfect
+deterministic two-observation recovery for every history is possible
+exactly when ε < √2 r sin(π/m). This is a zero-error guarantee.
+The threshold does not describe the average error above it.
+
+Sufficiency follows from the two separations above. For necessity,
+the first time is fixed. During the cue both bits give the same
+matrix for each slot. Slots 0 and 1 have angular difference at most
+2π/m because the cue amplitude lies in [0,1]. Their midpoint matrix
+lies within √2 r sin(π/m) of both. This midpoint is an allowed noisy
+reading, even at equality. It gives the same next time for both slots.
+At least one slot is missed, so its two bits are indistinguishable
+even with an exact second reading. QuarterCue.ambiguous formalises
+this last step for any two slots sharing a first reading. Outside
+the cue, at most one event window is active. Choose two other slots
+whose first readings are both the baseline and apply the same argument.
+The proof permits arbitrary real second times. For m = 2, checking
+both midpoints directly works below the same threshold. At equality
+every reading can be moved to the centre of the circle.
+
+The noise model permits arbitrary additive matrix errors. Requiring
+the noisy reading itself to stay on the original circle changes the
+midpoint argument. This result concerns the specified loop family.
+It does not limit arbitrary codes or systems with more observations.
 
 The private verification command is
 `bash private/check-oscillators-cloud.sh --quarter`. It checks the
 committed DiffuseRows, UniqueRow, QuarterRetract, QuarterClosed,
 QuarterCircle, QuarterLoop, QuarterWinding, QuarterSpeed, QuarterNoise,
-QuarterCapacity, QuarterSchedule, QuarterDesign, QuarterReadout, QuarterLift, QuarterTravel, QuarterSample, QuarterPair, QuarterInterpolate, QuarterExact, QuarterTiming, QuarterAdaptive and QuarterPrior modules in order
-and audits all 152 public theorems for nonstandard axioms.
+QuarterCapacity, QuarterSchedule, QuarterDesign, QuarterReadout, QuarterLift, QuarterTravel, QuarterSample, QuarterPair, QuarterInterpolate, QuarterExact, QuarterTiming, QuarterAdaptive, QuarterPrior and QuarterCue modules in order
+and audits all 164 public theorems for nonstandard axioms.

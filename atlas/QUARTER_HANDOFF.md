@@ -1,14 +1,21 @@
 # Quarter threshold research handoff
 
-Start with [the derivation](QUARTER_GATE.md). Revision 71f5ec0 on private
-main passed 152 public theorem axiom checks in 22 modules and 37 quarter-specific
-Python tests. The wider baseline suite was not rerun. No job is pending.
+Start with [the derivation](QUARTER_GATE.md). The Hetzner audit at 608cec3 passed
+164 public theorem axiom checks in 23 modules. The 38 quarter tests
+also passed. Use the package-aware runner below. Plain discovery from
+atlas/ can resolve atlas.py instead of the package and fail imports.
+
+Hetzner also passed the full test.sh --require-baselines suite using
+the f09e323 atlas and test runner over af35909 in an isolated directory.
+The 447 atlas, 833 model and 3 harness tests passed. The fixture reader
+reported 5 empty and 7 inhabited. Anchor and the independent ProofPatch
+proxy were checked from saved receipts, without new external runs.
 
 Run from the private repository root after checking the routing rules in
 AGENTS.md. The cloud script reads committed sources only.
 
     bash private/check-oscillators-cloud.sh --quarter
-    python3 -B -m unittest atlas/test_quarter*.py
+    sh atlas/check-tests.sh -p 'test_quarter*.py'
 
 QuarterRetract and QuarterClosed establish the strict and closed regimes.
 QuarterCircle, QuarterLoop and QuarterWinding prove integer loop classes
@@ -41,10 +48,12 @@ QuarterPrior.fixed, attain and adaptive give the sharp score for the
 finite cue model. The first strict gain needs three windows, since
 two fixed probes cover two windows. The 100-window example uses a
 100-valued cue. See QUARTER_GATE.md for the C¹ construction and noise
-margin. Next prove the wheel observation properties and distance
-bounds in Lean. Then bound feedback gain at fixed speed and noise as
-the number of windows varies. The abstract score alone gives no such
-uniform guarantee.
+margin. QuarterCue verifies the matrix observation scores, continuity
+of the lifted angle and endpoints. Its ambiguous theorem proves that
+two slots sharing a first reading defeat any common follow-up time.
+Next formalise the Frobenius midpoint bound and nearest-cue decoder.
+The sharp threshold in QUARTER_GATE.md is a paper proof. Address
+speed separately before comparing larger families at fixed duration.
 Keep the fits relaxation explicit. It omits nonnegativity, so check
 wheelNonneg separately. The physical interpretation and priority in the
 literature remain open. No entropy or emergent-time claim follows yet.

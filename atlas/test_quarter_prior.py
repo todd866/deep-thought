@@ -1,7 +1,7 @@
 """Grid sanity check for the continuous cue and winding construction."""
 from collections import Counter, defaultdict
 from itertools import combinations_with_replacement, product
-from math import tau
+from math import dist, pi, sin, sqrt, tau
 import unittest
 
 from atlas.test_quarter_noise import wheel
@@ -25,6 +25,22 @@ class PriorTest(unittest.TestCase):
                 slot = tags[sample(m, j, b, 1)]
                 self.assertEqual(slot, j)
                 self.assertEqual(sample(m, j, b, slot+2.5) != sample(m, j, b, 0), bool(b))
+
+    def test_cue_collision_at_noise_boundary(self):
+        for m in (2, 3, 4, 5, 100):
+            limit = sqrt(2)*0.4*sin(pi/m)
+            for tick in range(17):
+                t = tick/8
+                a, b = (sample(m, j, 0, t) for j in (0, 1))
+                common = tuple((x+y)/2 for x, y in zip(a, b))
+                for value in (a, b):
+                    self.assertLessEqual(dist(value, common), limit + 1e-9)
+                    if t == 1:
+                        self.assertAlmostEqual(dist(value, common), limit, places=9)
+            # A shared first record forces one common follow-up query.
+            for tick in range(4*(m+2)+1):
+                self.assertTrue(any(sample(m, j, 0, tick/4) == sample(m, j, 1, tick/4)
+                                    for j in (0, 1)))
 
     def test_optimal_grid_pair(self):
         for m in (2, 3, 4, 5):
