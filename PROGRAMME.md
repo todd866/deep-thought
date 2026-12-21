@@ -1,4 +1,57 @@
-# Which mathematical worlds can sustain a convention?
+# What mathematical structures does a universe need to experience time, retain memory and perform computation?
+
+Deep Thought studies which parts of this question can be expressed and checked
+in Lean. We start with observable distinctions. A clock must distinguish ages,
+a memory must preserve a distinction across changes, and a computation must
+use those distinctions to produce a specified update. These are operational
+tests. Whether change itself supplies the ordering that makes them possible
+is a separate open question.
+
+The [clock](atlas/CLOCK_STARTS.md), [memory](atlas/CLOCK_MEMORY.md) and
+[register](atlas/CLOCK_GATE.md) results give a first joint constraint. Under
+stationary sampling, perfect clock availability forces recurrence on a
+schedule. At the exact limit a current reading can identify a successful
+start. A fully occupied finite register updated without error by a fixed rule
+on that schedule must evolve by a permutation. Each assumption matters.
+
+[Event balance](atlas/EVENT_BALANCE.md) removes the regular schedule. On a
+single directed history we can count how often an apparently irreversible
+update must draw on preparation, unrecorded changes or errors. The order of
+instructions can carry computational information even when their durations
+are absent.
+
+[Direction from records](atlas/ARROW_WINDOWS.md) asks what remains when a
+strip of observations has two unlabelled ends. In a reversible binary shift
+register, a known update rule can identify direction after three extra
+observations. If the rule is itself unknown, a mirrored rule fits the
+opposite direction at every length.
+
+[Route dimension](atlas/ROUTE_DIMENSION.md) measures how many independent
+answers different histories can leave available after the same visible
+return. A specified reversible program can retain those distinctions while
+leaving open how the sequence of inputs was selected.
+
+[Shared offsets](atlas/SHARED_OFFSET.md) separate possible outputs from
+reliably selectable messages. [The six-site witness](atlas/PAIR_WITNESS.md)
+tests a related question in a quantum model. Does an apparent loss of
+collective structure persist when the readout keeps complementary pairs?
+
+[Quadratic phase averaging](atlas/QUADRATIC_FILTER.md) gives an explicit
+six-site readout that retains phase information across a change in genuine
+multipartite entanglement. No proper subsystem can read that phase. A clock
+would additionally require a physical law that advances it.
+
+[Graph dephasing](atlas/GRAPH_DEPHASE.md) compares two mechanisms that
+produce identical uninterrupted evolution at the level of the averaged
+state. A reversal reveals whether hidden frequencies persisted. The
+minimum cut sets the slowest unwanted decay rate.
+
+[Rewriting a protected bit](atlas/TRANSFER_PURITY.md) links that cut to a
+limit on local computation under fresh phase noise. A local field can advance
+a relative phase while preserving purity. Moving population between the
+protected words needs intermediate coherences or direct collective coupling.
+
+## Which mathematical worlds can sustain a convention?
 
 Our working conjecture is that the geometry of admissible observations constrains which conventions can persist across many interacting oscillatory degrees of freedom. We want to understand why the particular layer of codes we observe could arise in our universe. Both the infinite-dimensional description and its relation to code formation require independent justification.
 

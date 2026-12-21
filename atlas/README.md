@@ -1,5 +1,197 @@
 # Finite parity atlas
 
+[Calibrated threshold equation](DECAY_RESOLVENT.md) proves the worst sign pattern is unique up to global reversal under strict recurrence conditions and brackets the 100-step threshold by exact integer arithmetic.
+
+[Calibrated decay](CALIBRATED_DECAY.md) proves the exact 1/N tolerance for N quiet lags and bounds the cost of matching geometric decay with a unit initial state.
+
+[The exact error threshold](DECAY_THRESHOLD.md) gives the minimum uniform overlap error that permits removing one dimension when the initial reading also has a tolerance.
+
+[Dimension from noisy overlap readings](ROBUST_DECAY.md) proves that a record with 99 trailing zeros can certify exactly 101 dimensions under a fixed orthogonal model.
+
+[One extra dimension](SILENT_LATITUDE.md) changes the next overlap from a unique value to an exact interval even when orientation and the full vector history are fixed.
+
+[One orientation bit](SILENT_ORIENTATION.md) fixes all future overlaps at minimum dimension. Two identical orthogonal half-steps force that bit to be positive.
+
+[The first echo](SILENT_ECHO.md) gives the two possible readings after the longest exact decay sequence and proves a sharp forecast error bound even with full state history.
+
+[Exact decay and dimension](SILENT_DILATION.md) proves the minimum dimension for N geometric overlap steps under one orthogonal update is N + 1.
+
+[Symplectic rigidity](SILENT_RIGIDITY.md) proves a bound on momentum tolerance for every symplectic implementation that preserves the same autonomous base update.
+
+[Symplectic computation](SILENT_COTANGENT.md) lifts the reversible machine to phase space and derives the exact growth of momentum conjugate to its history.
+
+[Volume-preserving computation](SILENT_VOLUME.md) pairs contracting history with an expanding coordinate and verifies global Lebesgue measure preservation.
+
+[Reversible computation](SILENT_REWIND.md) embeds the autonomous machine in a smooth invertible system and tracks the hidden separation left by overwriting a bit.
+
+[Autonomous computation](SILENT_AUTONOMY.md) compiles each finite binary tape program into a smooth five-coordinate map with constant ordinary readings and an exact halt signal.
+
+[Silent tape machine](SILENT_MACHINE.md) simulates binary tape programs with two hidden stacks and proves that even complete ordinary records can fail to distinguish halting from endless execution.
+
+[Writable hidden memory](SILENT_STACK.md) stores arbitrary finite words behind a constant sensor reading and quantifies the loss of precision with depth.
+
+[Fixed smooth sensor](SILENT_GATE.md) shows how arbitrarily close states can match any finite observation window while their complete records have fibres of box dimension zero or one-half.
+
+[Oscillating dimension estimates](SILENT_BANDS.md) gives one fixed observation schedule whose hidden set has lower and upper box dimensions zero and one-half.
+
+[Zero dimension, infinite choices](SILENT_MASK.md) gives the exact hidden cover count for any fixed schedule of missed odd readings.
+
+[Hidden geometry](SILENT_COVER.md) gives exact covering counts and box dimension one-half for every encoded visible history.
+
+[Precision versus timing](SILENT_PRECISION.md) proves the exact initial precision cost for hidden bits of the smooth planar shift.
+
+[Two arbitrary histories](SILENT_SHIFT.md) makes every intervening binary sequence compatible with the same sampled record in one smooth reversible plane map.
+
+[Hidden phase boxes](LAG_PLATEAU.md) carry continuous offsets reversibly while producing identical binary histories indefinitely.
+
+[Smooth reversible phase laws](LAG_PHASE.md) share a linear response at every encoded state while predicting opposite next bits.
+
+[State versus law](LAG_WINDOW.md) classifies minimal reversible systems with every finite binary window and proves an exact identification threshold.
+
+[Two-step tests and hidden memory](LAG_DEFECT.md) proves an exact forecast criterion under detailed balance and gives an invertible counterexample.
+
+[One bit over time](PARITY_MOTION.md) separates hidden memory from a slower joint redraw despite identical equilibrium and one-step visible transitions.
+
+[Hidden thermal preference](PARITY_THERMAL.md) proves seven adaptive bit reads cannot distinguish 50% from 90.5% validity.
+
+[Parity energy](PARITY_ENERGY.md) proves one hidden bit halves the required visible interaction size and calculates the thermal weights.
+
+[Protected phase records](RANK_PARITY.md) separates recovering a missing bit from certifying a complete record.
+
+[One joint answer](RANK_JOINT.md) lets seven recorded bits recover all 128 programs with up to eight underlying comparisons.
+
+[Two-bank search](RANK_TREE.md) proves seven single-bank comparisons distinguish at most 112 programs and eight recover all 128.
+
+[Adaptive phase readout](RANK_SEARCH.md) reaches the full twelve-level margin with four binary comparisons over time.
+
+[Full phase noise margin](RANK_CEILING.md) requires exactly eleven opposing pairs of readings for twelve levels under unknown shared offset.
+
+[Three evenly spaced sensors](TRIAD_READ.md) triple the sharp noise radius at fixed sensor count and timing budget.
+
+[Three noisy sensors](BIAS_NOISE.md) gives the sharp noise radius under shared drift and separate measurement errors.
+
+[Unknown gain and offset](RANK_BIAS.md) shows why three phase readings suffice for twelve levels while any pair distinguishes at most three.
+
+[Timing and signal noise](RANK_NOISE.md) gives the exact joint error limit for the two phase banks.
+
+[Relative phase decoder](PULSE_RANK.md) reaches the two-input limit with independently rotating reference banks.
+
+[Parallel timing inputs](PULSE_BOX.md) gives the sharp two-input tolerance for 128 programs and proves a general bound for joint decoders.
+
+[Sharp timing capacity](PULSE_PACKING_LIMIT.md) proves the oscillator writer attains the best possible uniform timing tolerance and fixes the optimal pulse centres.
+
+[One pulse](PHASE_PULSE.md) selects 128 relative phase programs by timing and connects them to later control.
+
+[Detuned phase memory](PHASE_DETUNED_AXIS.md) gives a frequency band and a finite deadline for reliable control with periodic coupling.
+
+[Axis alignment](PHASE_AXIS.md) uses periodic feedback to retain sign choices in the carrier phases themselves.
+
+[Unequal natural frequencies](PHASE_ENTRAIN.md) derives a finite deadline for reliable moving control under mean-phase feedback.
+
+[Moving memory](PHASE_MOVING.md) writes and uses a relative-sign program while its carriers continue rotating.
+
+[Reusable sign control](PHASE_CONTROL.md) lets a hidden pattern select operations on a sequence of fresh inputs.
+
+[Visible trigger](PHASE_TRIGGER.md) uses two scheduled observations to locate a robust hidden readout.
+
+[Simultaneous ring readout](PHASE_RING_READ.md) recovers seven relative signs despite one missing comparison.
+
+[Relative signs](PHASE_CONTRAST.md) shows how reversible mixing exposes seven hidden bits through intensity comparisons.
+
+[Hidden signs](PHASE_SIGNS.md) proves an eight-bit ambiguity even with the entire visible history.
+
+[Near-optimal coordination](PHASE_NEAR_LOCK.md) bounds deviations from a shared waveform when the speed budget has slack.
+
+[Forced collective motion](PHASE_LOCK.md) shows when every optimal controller must use a shared ramp.
+
+[Eight coordinates, one waveform](PHASE_POOL.md) separates the number of rate-limited carriers from the dimension of their collective motion.
+
+[Finite hidden speed](PHASE_FRONTIER.md) derives the sharp trade-off between visible and hidden rates for exact rotation families.
+
+[Hidden duration](PHASE_WINDOW.md) bounds the interval of low visibility and the speed required of the hidden signal.
+
+[Rotation error and visible separation](PHASE_MARGIN.md) gives the sharp error threshold for avoiding a collision.
+
+[Full transfer](PHASE_TRANSFER.md) proves when reversible gates must hide an entire distinction in another register.
+
+[Programming a rotation](PHASE_PROGRAM.md) separates exact phase readout from reversible use of a stored phase.
+
+[Continuous phase readout](PHASE_PROBES.md) proves why one calibrated phase probe fails and two suffice.
+
+[Gathering a collective phase](GATHER.md) trades reversible interaction rounds for final readings.
+
+[Adaptive readings](ADAPTIVE_COST.md) give a sharp prediction bound for populations above minimum size.
+
+[The cost of hiding multiple messages](MESSAGE_COST.md) proves a sharp q^(d−1) bound and forced matching at equality.
+
+[The population cost of an extra channel history](ALPHABET.md) gives the sharp q × 2^(d−2) bound for one channel with q active alternatives.
+
+[Anonymous path populations](PATH_POP.md) require at least 2^(d−1) members per population and force a binary parity code at equality.
+
+[Same speed, unavoidable maximum separation](CONTINUOUS_FLIP.md) proves 12 forced antipodal encounters under continuous retiming.
+
+[A permutation hides two turns](WINDING_FLIP.md) with the fewest possible two-step discrepancies when all consecutive distances agree.
+
+[A hidden full turn](HIDDEN_STEPS.md) puts the restricted minimum between 165 and 168 comparisons.
+
+[Seven-step chords](SEVEN.md) reduce the symmetry test to 168 pairs at the same sharp tolerance.
+
+[Two distances determine all 580 symmetries](RIGID.md) gives a sharp tolerance for 290 pair checks.
+
+[Twisted commands](TWIST.md) give 580 reliable operations with an exact two-label obstruction.
+
+[A robust cyclic register](PHASE_COMMAND.md) supports 145 shifts and rules out selective swaps under common translation commands.
+
+[Six phases can exceed three independent pairs](PACKED_PHASE.md) proves a packing equivalence and separates 145 protected states from a 125-state limit.
+
+[Five states from two coupled phases](FIVE_PHASE.md) gives a strict capacity advantage over separate feedback at the same noise and distortion limits.
+
+[When coupling cannot increase phase memory capacity](PHASE_CLEARANCE.md) counts arbitrary protected regions on a phase torus.
+
+[How much noise can a circle of memories tolerate?](ANGULAR_MEMORY.md) gives a sharp capacity bound and an angular error threshold for parity.
+
+[A closed loop can switch a memory](HALF_TURN.md) verifies one-pass parity with a constant noiseless radius and bounded gain errors.
+
+[How much can a single nonlinear cell distinguish?](RUN_LENGTH.md) gives a sharp adaptive sampling threshold at every order.
+
+[Identical two-time statistics, opposite memory outcomes](PAIR_LAW.md) includes an optimal four-reading adaptive test.
+
+[Timing can protect a stored rule](EXCURSION.md) gives a sharp cumulative bound and a frequency-dependent guarantee for oscillator populations.
+
+[When memory selects a rule](MAJORITY_PROGRAM.md) builds a writable truth table from majority feedback.
+
+[Identical histories on different networks](METRIC_TWIST.md) gives the alternating swap for every group size.
+
+[How much memory does the best comparison need?](METRIC_OPTIMAL.md) separates one-bit output from one-bit memory and proves a sharp bound for each.
+
+[One comparison changes what can be learned](METRIC_RETURN.md) distinguishes two otherwise identical anonymous laws by asking whether the first participant returns at event eight.
+
+[Six hidden sites can conceal triangles at every record length](METRIC_BISIM.md) gives a common transition certificate for a triangular prism and K₃,₃.
+
+[Eight events reveal a statistical difference](METRIC_LAW.md) gives a degree inversion and a five-site example where one exact word probability identifies the hidden graph.
+
+[Counting every event can still hide the wiring](METRIC_BALANCE.md) proves equivalence under hidden edge changes and gives a schedule count that distinguishes them.
+
+[Identical visible histories, exponentially different activity](METRIC_HISTORY.md) classifies what observers recover on finite integer metric spaces and compares a line with a Boolean cube.
+
+[Two geometries in one chain](RING_CONE.md) recovers distance from possible histories and distinguishes required predecessors from numerical influence.
+
+[What the whole chain remembers](RING_CUT.md) characterises reachable cuts, global depth reconstruction and finite-window ambiguity.
+
+[Local records without a broadcast clock](RING_ASYNC.md) proves schedule independence at matched local depths and progress under fair activation.
+
+[Local pulse counts](RING_PULSE.md) derives count agreement and storage limits, and exhibits a one-bit ambiguity about the last event.
+
+[One drift rate from relative tracking](RING_RATE.md) proves the same rate governs temporal increments and spatial averages, including when short intervals reverse.
+
+[When phase errors stay bounded](RING_CRITERION.md) characterises absolute and relative tracking by spatial sums and gives a bounded counterexample.
+
+[Hidden phase response](RING_ROTOR.md) bounds angular drift over arbitrarily long intervals and shows how initial speed bias breaks that guarantee.
+
+[Reading and editing hidden history](RING_ORACLE.md) shows how an archive can control a probe while its edits remain invisible to the chain.
+
+[Reversible averaging](RING_BATH.md) recovers bits from stored differences even when the visible chain fits a common noisy record.
+
 [One exact sensor and arbitrarily many noisy ones](RING_SPARSE.md) shows how incomplete early coverage can hide infinitely many initial bits even with full coverage later.
 
 [Finite observation time on an infinite chain](RING_WINDOW.md) gives a logarithmic time bound for noisy distinguishability independent of the number of observed sites.
