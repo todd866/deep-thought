@@ -69,3 +69,5 @@ cost per tick or an unconditional thermodynamic price for time.
 Run atlas/check-sync-bath.sh and python3 -B atlas/test_sync_bath.py.
 
 Six tests include exact tree weights, small optimal assignments and all 1,680 assignments per spectrum for 56 four-state baths with two ages.
+
+[Exact reliability](BATH_OPTIMUM.md) sharpens the energy-range bound and supplies a finite attaining bath for every range.

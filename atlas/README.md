@@ -326,6 +326,10 @@
 
 [One-coordinate memory](SCALAR_MEMORY.md) separates the precision needed for a history from the tolerance of the current answer.
 
+[A fixed goal can conceal a clock](GOAL_HOLD.md) gives the exact state cost of reversible simulation and recovers elapsed age from a retained episode.
+
+[The limits of clock-driven learning](SWEEP_READER.md) separates reading a timestamp from exploiting it in a finite controller.
+
 [Repeated reversible writes](OVERWRITE.md) shows exactly how much history a reusable display can conceal.
 
 [Programming reversible memory](REVERSIBLE_BLOCK.md) gives sharp bounds for selectable responses and apparently unique events.

@@ -25,3 +25,5 @@ Toggle one bit exactly when every clock matches its initial phase. This happens 
 This ideal detector violates locality at a single visit. Other ways out include unbounded memory or an irreversible latch. The construction supplies no physical implementation of an infinite test and no universal claim about reversible systems.
 
 [Lean source](LocalReturn.lean) · [Axiom check](check-local-return.sh) · [Finite checks](test_local_return.py)
+
+[Learning from a clock](FAULT_RETURN.md) gives a consequence of local return for finite statistical readers.

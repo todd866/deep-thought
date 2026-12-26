@@ -914,3 +914,5 @@ Run atlas/check-control-split.sh and python3 -B atlas/check_control_split.py.
 The finite test constructs the two action blocks from observations and
 checks 4110 trials including both hypotheses for every period word up to
 length ten at P = 10 and selected periods around the P = 1000 cutoff.
+
+[Goal sensitivity](GOAL_TAPE.md) separates identical passive histories from control under a changed goal in a closed reversible system.

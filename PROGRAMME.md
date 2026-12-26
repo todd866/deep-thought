@@ -14,6 +14,211 @@ schedule. At the exact limit a current reading can identify a successful
 start. A fully occupied finite register updated without error by a fixed rule
 on that schedule must evolve by a permutation. Each assumption matters.
 
+[A permanent switch carries a clock](atlas/KNOT_REGISTER.md) gives the
+converse connection. If a display changes once and keeps its new value
+forever under reversible evolution, the full state distinguishes every
+age since the switch. A reversible tree writes the same bit in both
+directions from a special preparation. The preparation supplies the
+origin, while the law leaves the orientation open.
+
+[Permanent writes without a preferred direction](atlas/CUT_ARCHIVE.md)
+uses a walker that swaps bits with the edges of a tree. On a three-way
+tree one quarter of the steps cross an edge exactly once in a two-sided
+history. Keeping a growing archive reliable requires an increasing
+margin. The model gives the exact threshold and a reversible logic gate.
+
+[What gives a reversible memory a direction?](atlas/MEETING_CELL.md)
+Three writers can store a complete triple in eight states. A cell
+that must signal missing inputs and update one sensitive output under
+arbitrary revisits needs 27. Restricting arrival symbols orders the
+sets of occupied slots by inclusion. Allowing blanks back in removes
+that order. Three independent lattice walks give a conditional example
+where shared records persist without simultaneous arrivals.
+
+[Can local records agree on a direction?](atlas/SHARED_ARROW.md)
+Shared slots give a counting preference for aligned local writes.
+With two slots per neighbour, a symmetric equilibrium gives over 68.8%
+agreement at long distances on the cubic lattice and 50% on the square
+lattice. This uses consistent comparisons around loops. Independently
+varying the comparisons makes agreement along a single path decay.
+
+[Distant memories can agree and then reverse](atlas/EXCHANGE_PULSE.md)
+removes the private markers. The cubic agreement bound survives for
+decided readings. A reversible update implements NOR. Delaying one
+observer by a single update makes opposite directions more likely.
+Spatial agreement alone cannot sustain a cumulative direction.
+
+[Two resetting memories can run a reversible program](atlas/EXCHANGE_ROTOR.md).
+Two disjoint edges are necessary and sufficient for a particular
+signed tick. The fastest clock repeats three visible states while the
+underlying memory needs at least six. A reversible tape retains one
+payload per circuit. The initial orbit selects which way the program runs.
+
+[A distant edit can stop a perfect clock](atlas/PULSE_RIGIDITY.md).
+One permanently exact three-step rhythm forces the same period throughout
+a finite connected component. The phases can differ. A one-trit edit
+at a leaf can spoil the rhythm after an arbitrarily long identical
+record. Exact maximum-rate clocks become exponentially rare on long
+paths under uniform admissible preparation.
+
+[A local clock inside a disordered network](atlas/PULSE_WALL.md).
+At half the maximum rate, two alternating boundaries protect a
+reversible program from arbitrary legal exterior preparations. A finite
+patch sustaining this particular boundary rhythm on a simple integer
+lattice needs at least three dimensions. A unit cube suffices for one
+boundary. The complete clock pattern persists in both directions, so
+its stability leaves its formation unexplained.
+
+[Can a finite reader outgrow a fault?](atlas/LOCAL_REPLAY.md)
+A positive-probability fault at a fixed offset can recur with positive
+lower frequency. On the exchange graph, a finite local preparation
+cannot guarantee eventual fault-free operation for every exterior
+unless that same local test already passes from the beginning.
+
+[A switch with a first moment](atlas/PULSE_WAKE.md). On a prepared
+infinite chain, changing one older bit leaves the present layer
+unchanged. A two-edge reader is off throughout the past and on forever
+from step six. It can start a reversible program. The travelling pulse
+keeps the age of the preparation recoverable. A dead end forces a
+second flash and breaks this solution.
+
+[Can any finite inspection certify permanence?](atlas/PULSE_ECHO.md)
+Every finite sequence of site queries on the permanent switch, even
+chosen adaptively in both time directions, also fits a periodic source.
+With a bound on the depth there is a sharp deadline for the local light
+to reveal the difference. The source repeats exactly while a separate
+reversible tape keeps advancing.
+
+[Can a clock tell a computer which way to run?](atlas/PULSE_DIRECTION.md)
+Two preparations agree on every blank and every comparison across
+all source sites and times. A fixed coupling that reads one absolute
+phase bit drives a tape two cells in opposite directions. Reversing
+the source alone undoes the computation. Symmetric preparations give
+zero mean drift even after selecting runs by the complete light history.
+
+[How much of a reversible clock must a computer see?](atlas/PULSE_ENDS.md)
+Without a preferred bit label or starting instant, a signed count
+requires access to both ends of the exchange network. A comparison
+of two sites suffices to drive a reversible tape. With full access,
+the possible parity terms involve an odd number of sites at each
+boundary and an even number in the interior.
+
+[When the wire remembers](atlas/PULSE_RELAY.md)
+A local reversible relay compares the ends of a path in exactly
+⌈D/2⌉ updates. Starting empty, its wires clear after two traversals
+of their loops exactly when the two endpoint histories repeat.
+A single marked slot changes the repeated program count while the
+entire clock trajectory stays fixed.
+
+[How much memory can a passing signal write?](atlas/PULSE_TRAIN.md)
+Starting from empty wires, two laps of binary input can write any
+of 3^N memories, where N is the clock period. For depth two and above
+only six phases affect the entire future command history. Each of the
+729 histories is therefore compatible with 3^(N−6) memories, even
+after a common further write followed by quiet playback.
+
+[A clock in a single wire](atlas/WIRE_CLOCK.md)
+One bit per update recovers all N stored ternary values in two
+aligned laps. With the launch origin unknown, every nonconstant
+occupancy trace supports an eight-phase clock. Two laps are necessary
+and sufficient for that guarantee. The clock can tick with no program
+commands, and the program can run with constant occupancy.
+
+[How long was the silence?](atlas/WIRE_EVENTS.md)
+A reader records only changes in a row of adjacent wire slots. With
+fewer than N slots even an infinite record can hide a difference of one
+update. With all N, exactly 2N arrivals suffice in the worst case to
+recover the full occupancy cycle, including every silent wait. One
+arrival short, the possible nonzero waits in ambiguous records are
+exactly the divisors of N−1. Yet no intrinsic clock shared by all these
+records can advance by one phase per change.
+
+[One bit to measure a pause](atlas/WIRE_FLAG.md)
+A reader watching all N slots needs only one retained bit to report
+how many updates a full row concealed. A moving vacancy tells it when
+to read the answer. Exactly N further arrivals are necessary in the
+worst case, even for the parity of the wait. The memory requirement
+excludes the current row, the change detector and the output.
+
+[Can the reader itself run reversibly?](atlas/WIRE_REVERSIBLE.md)
+The same one-bit latch detects changes and measures pauses on raw rows.
+With a common initial state, finite permutation memory cannot resolve
+an instantaneous ambiguity permanently. When the whole row has N slots,
+reversible readers need N−1 extra fixed phase samples for both outputs.
+Flip the flag and the ordinary latch corrects it in at most N raw
+updates. The reversible extension preserves the error indefinitely.
+
+[When does a corrected error come back?](atlas/REPAIR_ARCHIVE.md)
+An autonomous reversible reader can hide one flip anywhere in 28
+updates with exactly 29 hidden states. At that minimum a flip on
+the first update must reappear on the next clean update after the
+window. A prepared two-sided tape can hide every finite history.
+
+[Can a clock prepare its own memory?](atlas/REPAIR_CLOCK.md)
+A four-phase clock can protect a flag against one flip in 28 updates
+using 110 hidden states. At this minimum the next clean update reveals
+whether a flip occurred in the first four ticks. The unique ready state
+lies on a clean four-cycle that no outside state can enter unaided.
+
+[What does it cost to arrive ready?](atlas/REPAIR_ENTRY.md)
+With 204 states the same clock can end its first clean lap away
+from the blank. It takes 410 states to enter the exact blank from
+a mismatch. The device can generate that mismatch on step 29 and
+return on step 30. Under stationary sampling, such starts occur
+at most once per 30 steps, even with unlimited hidden memory.
+
+[Who gets to use a reversible clock?](atlas/REPAIR_ACCESS.md)
+Two devices agree on every protected trial. In one, 30 of 820 full
+configurations ever reach a ready start. In the other, all 820 do.
+One cycle attains the optimal access probability for every waiting
+time. Allowing the observer to keep the initial phase changes the
+bound and removes its dependence on the clock period.
+
+[What does the complete clock record leave open?](atlas/REPAIR_PROBES.md)
+All 820 configurations can pass in front of an observer and still
+leave every one of 28 repair responses undetermined. The same flag
+and phase record admits all 2²⁸ response profiles. Exact certification
+in this family takes 28 physical flips even with adaptive testing.
+No external reset is needed.
+
+[Can a clock conduct its own test?](atlas/REPAIR_OBSERVER.md)
+A reversible controller schedules the 28 probes by counting only
+clear outputs. It needs 4,066 states when readings begin after the
+first update, or 4,067 when the initial display must also be distinct
+from success. These are exact bounds for this schedule and counting
+rule. Neither display permanently records a new verdict.
+
+[How long can a reversible device keep its first answer?](atlas/FIRST_VERDICT.md)
+Every minimum recorder counts recurrences of the first verdict while
+ignoring silence and competing verdicts. For a budget of ten appearances
+of either answer, 41 trials of at most eleven inputs certify retention
+on arbitrarily long allowed streams. That inference holds at 21 states
+and can fail at 22.
+
+[How long can a recorder hide a failure?](atlas/VERDICT_DEPTH.md)
+With s spare states, testing up to s+1 interruptions suffices for
+arbitrarily long allowed histories. A family of reversible recorders
+fails at the last possible input. The bound concerns trial length.
+The number of trials grows much faster.
+
+[A lasting memory whose display keeps changing](atlas/KNOT_WINDOW.md)
+allows one error in every H readings for H ≥ 3. Any three consecutive
+readings recover the original bit. At the minimum of H+1 register
+states, every transition reduces to the same cycle and a fixed point
+after relabelling. One more state allows an arbitrary second message
+in the timing of the errors.
+
+[Which recordings reveal direction?](atlas/KNOT_ARROW.md) A light that
+marks a single state of a stationary finite Markov chain hides direction
+at every length. On one five-state example, two lights each shine 40%
+of the time. Four frames yield 50% and 60% optimal playback guesses.
+
+[Three readings](atlas/TWO_MARK_ARROW.md) at chosen times witness
+any detectable reversal asymmetry when the light marks two states.
+[Higher orders](atlas/MARK_ORDER.md) can hide direction from every
+sample of r observations. With independent coin statistics up to that
+order, the least hidden state count allowing a direction is 2r.
+
 [Event balance](atlas/EVENT_BALANCE.md) removes the regular schedule. On a
 single directed history we can count how often an apparently irreversible
 update must draw on preparation, unrecorded changes or errors. The order of

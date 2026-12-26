@@ -54,3 +54,6 @@ No claim about physical oscillators follows without a control model.
 See [single writes and periodic inputs](REVERSIBLE_BLOCK.md).
 Run `sh atlas/check-overwrite.sh` for the six theorems.
 Run `sh atlas/check-tests.sh -p test_overwrite.py` for finite register checks.
+
+[Imperfect tracking](FEEDBACK_CREDIT.md) gives the sharp cumulative
+advantage of a single-state readout on independent fair inputs.

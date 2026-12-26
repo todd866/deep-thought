@@ -63,3 +63,27 @@ python3 -B -m unittest atlas/test_clock_starts.py from the repository root.
 [Clock tower](CLOCK_TOWER.md) classifies all boundary updates for finite reversible clocks at the exact uniform bound.
 
 [Clock clusters](CLOCK_CLUSTER.md) classifies optimal start patterns with tolerance and proves the sharp change at N = 2e+1.
+
+[A clock sharing storage with a repair mechanism](REPAIR_CLOCK.md)
+distinguishes sampling a uniformly chosen configuration from sampling
+along the clean clock orbit. The two can give very different chances
+of finding the register ready.
+
+[Starting after a mismatch](REPAIR_ENTRY.md) gives another stationary
+bound. A start that guarantees N future clean readings after a mismatch
+can occur at most once in any N+2 consecutive positions, even when
+several internal states qualify as ready.
+
+[Access from an arbitrary configuration](REPAIR_ACCESS.md) gives
+sharp waiting bounds under uniform sampling. It also quantifies what
+changes if the observer supplies a reference by retaining the initial
+phase, the alternative described at the start of this note.
+
+[Auditing a clock by intervention](REPAIR_PROBES.md) asks how an
+observer could verify readiness. In a family of single-cycle devices
+every repair response can vary independently under the same passive
+flag and phase record.
+
+[An internal observer](REPAIR_OBSERVER.md) schedules those interventions
+using the flag as its clock. It costs one extra controller state to
+distinguish the completed test from the prepared start in a snapshot.
