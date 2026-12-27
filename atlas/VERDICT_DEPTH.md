@@ -127,3 +127,8 @@ the delayed failures above.
 sh atlas/check-verdict-depth.sh
 sh atlas/check-tests.sh -p 'test_*verdict*.py'
 ~~~
+
+[One preparation for an entire reversible experiment](VERDICT_RETURN.md)
+removes the need to reset the recorder between trials. Counting visits
+to a blank display can recover the exact hidden starting state, even
+when several states display blank.

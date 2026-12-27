@@ -14,6 +14,78 @@ schedule. At the exact limit a current reading can identify a successful
 start. A fully occupied finite register updated without error by a fixed rule
 on that schedule must evolve by a permutation. Each assumption matters.
 
+[Every site moves and a signal still never arrives](atlas/FAIR_ORDER.md)
+On a bipartite lattice a balanced order can confine each reversible
+register's entire history to its initial neighbourhood. For finite
+reversible machines one finite word nevertheless forces every reachable
+answer to appear after any past. The order of interactions matters.
+
+[A reversible calculation that tells time](atlas/BRANCH_TIME.md)
+In a binary tree of three-state reversible gates, correctness tests
+on two and four input bits force a rhythm at every depth. Occupancy
+at heights 1, 2, 4, 8 and so on gives successive bits of the elapsed
+update count. The tree supplies a delay through locality. Synchronous
+updates are still assumed.
+
+[When saving memory forces one late answer](atlas/FINISH_TIME.md)
+With no deadline, the smallest reversible device can be forced to
+finish all runs together, or to delay exactly one. The distinction
+depends on which input shares the blank input's answer. If that
+answer is unique, even a larger device with unequal finishing times
+must preserve both input and elapsed age until completion.
+
+[When a visible finish forces a hidden clock](atlas/RECORD_FIT.md)
+If every preparation must leave a blank display at the same step,
+the hidden state determines both input and age during the wait.
+Allowing a blank answer can save one state per waiting step at the
+cost of that common clock. A matching theorem gives the minimum
+memory for an arbitrary family of equal-length records.
+
+[A blank display can conceal any permutation](atlas/ERASE_AGE.md)
+At the minimum state count, a reversible machine that resets every
+input to one symbol for H steps must distinguish all inputs again at
+step H+1. Any permutation can appear. For an arbitrary visible rule,
+that one extra reading per preparation identifies the entire minimum
+machine up to renaming states.
+
+[What does one unused choice cost?](atlas/ORBIT_CLICK.md)
+An optional intervention at any lap can require most of the state
+space of a fully reusable machine. A reversible click must preserve
+distinct histories even when all future readings agree. We give the
+exact minimum and a machine attaining it.
+
+[The cost of remembering what would have happened](atlas/ORBIT_MACHINE.md)
+An autonomous machine can replay a permutation forever by storing
+only the cycle its input visits. A dial that can move the register
+to any other value forces retention of the entire program. Both
+state costs are exact, including the observable clock period.
+
+[One clock trace, every permutation of a finite register](atlas/AREA_PROGRAM.md)
+Ordinary reversible moves can execute any permutation of a protected
+register at the exact storage bound. With two planes, choosing where
+the moves occur changes the computation while leaving the direction
+sequence and every clock reading unchanged.
+
+[How much memory can stay hidden from a shared clock?](atlas/AREA_RESET.md)
+Below twice the minimum state count, one fixed excursion before and
+after a history removes all extra distinctions at equal displacement
+and area. At twice the minimum a private bit can survive every future
+input. An explicit seven-state instrument needs eight moves to clear
+its extra record while preserving area parity.
+
+[Many independent planes force one shared clock](atlas/AREA_PLANES.md)
+A single divisibility test on the sum of signed areas in d planes
+needs exactly m^(d+1) states. At that minimum a unit square in any
+plane performs the same internal update, with period m. Two devices
+can implement this clock while storing different facts about position.
+
+[A one-bit question forces a reversible clock](atlas/LOOP_AREA.md)
+A recorder sees compass moves and must say at home whether signed
+area is divisible by m. Exactly m² states are needed. At that minimum,
+every correct deterministic recorder uses inverse moves and each unit
+square advances a hidden clock of period m. One extra state permits
+erasure.
+
 [A permanent switch carries a clock](atlas/KNOT_REGISTER.md) gives the
 converse connection. If a display changes once and keeps its new value
 forever under reversible evolution, the full state distinguishes every
@@ -200,6 +272,12 @@ With s spare states, testing up to s+1 interruptions suffices for
 arbitrarily long allowed histories. A family of reversible recorders
 fails at the last possible input. The bound concerns trial length.
 The number of trials grows much faster.
+
+[One preparation for an entire reversible experiment](atlas/VERDICT_RETURN.md)
+A controller can run all 482 memory trials on the same device, using
+forward inputs alone. The first blank can be misleading. Counting
+returns to blank restores the exact hidden preparation on a passing
+audit, even though the observer cannot recognise that state directly.
 
 [A lasting memory whose display keeps changing](atlas/KNOT_WINDOW.md)
 allows one error in every H readings for H ≥ 3. Any three consecutive

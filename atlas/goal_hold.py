@@ -44,12 +44,12 @@ class GoalHold:
         return (self.labels[start],) + self.run(start, self.h)
 
 
-def build(f, h):
+def build(f, h, *, routing=None):
     """Build the smallest extension with ``n + h*(n-rank(f))`` states.
 
-    A canonical predecessor is selected by first occurrence.  The other
-    predecessors are linked through private chains and finally into the
-    base labels omitted from the image, completing the map to a permutation.
+    By default take the first predecessor of each target. Optionally
+    specify the permutation of preparations at their first return.
+    Edges routed to omitted labels pass through H private states.
     """
     f = tuple(f)
     _check(f, h)
@@ -59,6 +59,15 @@ def build(f, h):
         canonical.setdefault(y, x)
     extras = tuple(x for x in range(n) if canonical.get(f[x]) != x)
     omitted = tuple(y for y in range(n) if y not in canonical)
+    if routing is not None:
+        routing = tuple(routing)
+        if (any(type(y) is not int for y in routing)
+                or sorted(routing) != list(range(n))
+                or any(y in canonical and y != f[x] for x, y in enumerate(routing))):
+            raise ValueError("invalid routing permutation")
+        extras = tuple(x for x, y in enumerate(routing) if y not in canonical)
+        omitted = tuple(routing[x] for x in extras)
+        canonical = {y: x for x, y in enumerate(routing) if y in canonical}
     assert len(extras) == len(omitted)
     chains = []
     next_id = n

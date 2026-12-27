@@ -62,3 +62,8 @@ converge to one branch, look for information about the old branch elsewhere.
 Even a perfect match would establish a response law compatible with
 ordinary hidden-state memory. To distinguish metatime empirically requires
 a prediction that an ordinary-time implementation cannot share.
+
+[Which tasks force reversible memory?](LOOP_AREA.md) removes the fixed
+starting corner and asks a single yes-or-no question on every closed
+grid walk. At minimum capacity, even a designer allowed to erase
+information must implement inverse moves and a cyclic area register.

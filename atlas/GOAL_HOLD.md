@@ -11,6 +11,10 @@ and how many updates have elapsed since preparation.** This is true even
 when the visible target never changes again. No timer needs to be
 specified in the lower bound.
 
+[What happens on the next step?](ERASE_AGE.md) At the minimum state
+count, one reading beyond the required horizon from each preparation
+determines the full reversible machine up to renaming its states.
+
 ## Exact finite resource law
 
 Let f be any deterministic update of a finite set A of n visible labels.

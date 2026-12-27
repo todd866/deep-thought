@@ -25,11 +25,17 @@ theorem collision (P : S → S) (rev : Injective P) (seed : A → S) (read : S �
   rw [← iterate_succ_apply' f (j-i-1) y, show (j-i-1).succ = j-i by omega]
   exact b.symm
 
-theorem lower [Fintype A] [Fintype S] (P : S → S) (rev : Injective P)
+-- One simultaneous packing of all final preparations and earlier missing starts.
+def entry : Bank f H → A := Sum.elim id (fun z => z.1.val)
+def depth : Bank f H → ℕ := Sum.elim (fun _ => H) (fun z => z.2.val)
+def pack (P : S → S) (seed : A → S) (z : Bank f H) :=
+  P^[depth f H z] (seed (entry f H z))
+
+theorem packing (P : S → S) (rev : Injective P)
     (seed : A → S) (read : S → A) (ok : tracks f H P seed read) :
-    Fintype.card A + Fintype.card (Missing f) * H ≤ Fintype.card S := by
-  let addr : Bank f H → A := Sum.elim id (fun z => z.1.val)
-  let age : Bank f H → ℕ := Sum.elim (fun _ => H) (fun z => z.2.val)
+    Injective (pack f H P seed) := by
+  let addr := entry f H
+  let age := depth f H
   let label (z : Bank f H) := P^[age z] (seed (addr z))
   have cap (z) : age z ≤ H := by
     cases z with
@@ -49,12 +55,17 @@ theorem lower [Fintype A] [Fintype S] (P : S → S) (rev : Injective P)
     have ha := congrArg read (rev.iterate _ e)
     have zero (a) : read (seed a) = a := ok a 0 (Nat.zero_le _)
     rw [zero,zero] at ha
-    cases z <;> cases w <;> simp [addr,age] at k ha ⊢
+    cases z <;> cases w <;> simp [addr,age,entry,depth] at k ha ⊢
     · exact ha
     · omega
     · omega
     · exact Prod.ext (Subtype.ext ha) (Fin.ext k)
-  simpa [Bank] using Fintype.card_le_of_injective label inj
+  exact inj
+
+theorem lower [Fintype A] [Fintype S] (P : S → S) (rev : Injective P)
+    (seed : A → S) (read : S → A) (ok : tracks f H P seed read) :
+    Fintype.card A + Fintype.card (Missing f) * H ≤ Fintype.card S := by
+  simpa [Bank] using Fintype.card_le_of_injective _ (packing f H P rev seed read ok)
 
 -- Extend one chosen preimage per attained symbol to a full permutation.
 theorem routing [Fintype A] :
