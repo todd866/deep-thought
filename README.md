@@ -4,6 +4,8 @@
 
 Deep Thought studies the high-dimensional topology of mathematical structures. It sits alongside [nine-fourths](https://github.com/todd866/nine-fourths) (physics) and [42](https://github.com/todd866/42) (arts and social structures). The name comes from Douglas Adams. An answer can be perfectly correct while the question still needs work.
 
+**New here?** Start with [Dimensional Unification](https://github.com/todd866/dimensional-unification). It explains the idea behind this work in plain words and lists the related repositories.
+
 Work in progress on the wider programme lives in the [Workshop](https://github.com/todd866/workshop).
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
