@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## What changes between ticks?
+
+[The geometry between ticks](atlas/GROWING_CLOCK.md) gives a reversible system that revisits every finite wiring of a countable set of sites while a clock always sees the same connections. A second example shows how the order of two hidden turns can flip the next bit. A thermal model asks how a clock can grow from zero active cells.
+
 ## Can a clock learn which events to remember?
 
 [Shared timing](atlas/SHARED_TIMING.md) lets two banks of switches choose how far back to look. In the reversible model, enough energy storage allows complicated agreements to occupy almost all the operating time. The selected rule drives a clock through a long orbit. An independent replay with the same heat input loses the effect.
