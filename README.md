@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can the same history sustain one clock and destabilise another?
+
+[One more write of delay](atlas/CLOCK_DELAY.md) compares two clocks that record exactly the same bits and exchange the same heat. At a delay of three writes, one rule can protect itself. At four, none can. The population learns which function reads its recent history while its connections keep changing.
+
 ## Can a clock use the order of its own rewiring?
 
 [A reversible event archive](atlas/EVENT_ARCHIVE.md) lets two clocks with the same wiring and heat transfers step in opposite directions after two swaps in different orders. The writer uses spent observations. For a billion binary events in this model, one extra bit of memory cuts the required clean input per write from over a billion bits to 50.
