@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can a clock learn which events to remember?
+
+[Shared timing](atlas/SHARED_TIMING.md) lets two banks of switches choose how far back to look. In the reversible model, enough energy storage allows complicated agreements to occupy almost all the operating time. The selected rule drives a clock through a long orbit. An independent replay with the same heat input loses the effect.
+
 ## How often must a fluid record be refreshed?
 
 [A plane through the fluid](atlas/PLANE_READOUT.md) can carry a full movie of independent values from one initial preparation. In the quadratic model, reading that movie amplifies noise exponentially. A matching construction shows how often fresh input is needed for reliable data transport with polynomial gain.
