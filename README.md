@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can a clock use the order of its own rewiring?
+
+[A reversible event archive](atlas/EVENT_ARCHIVE.md) lets two clocks with the same wiring and heat transfers step in opposite directions after two swaps in different orders. The writer uses spent observations. For a billion binary events in this model, one extra bit of memory cuts the required clean input per write from over a billion bits to 50.
+
 ## Can a clock create the conditions that keep it running?
 
 [A clock that protects its own rule](atlas/SELF_WIRED_CLOCK.md) feeds its current answer into the next round of observations. The population can keep the rule while every connection changes. Cutting that feedback can destabilise the clock even when the heat path and every four-wire distribution are preserved.
