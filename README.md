@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can one clock teach another to keep a different rhythm?
+
+[The five-wire relay](atlas/FIVE_WIRE_RELAY.md) links two populations. Either rule learned by the first gives it a six-step return. Which one it learns can steer the second toward a common return of 6, 21 or 31 steps. Any four of the five control wires have exactly the same joint distribution in both cases. The note shows what the shared signal changes and how much observation the guarantee costs.
+
 ## Can a population learn to keep time without testing for a clock?
 
 [Learning the wiring of a clock](atlas/WIRE_SELECTION.md) starts with random connections. A reversible exchange favours agreement on paired inputs. In the eight-address model, every five of the six input bits look random together. The relationship across all six lets the population select a rule that returns the register after five net steps. The note gives the exact reliability threshold and a control with the same heat flow.
