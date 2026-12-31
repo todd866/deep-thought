@@ -10,6 +10,14 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can two invisible signals produce a visible matrix product?
+
+[Motion below the resolution limit](atlas/HIDDEN_PRODUCT.md) places two inputs in the fine scales of a three-dimensional fluid. A coarse detector recovers their product from the quadratic response at a positive delay. The construction and a matching bound connect the two nine-fourths exponents under stated calibration assumptions.
+
+## Can remembering help a system keep remembering?
+
+[A reader that protects its own history](atlas/MEMORY_UPKEEP.md) uses its recent writes to charge a weight that protects the memory itself. In the fixed-rule model, sampling one event too soon changes the mean lifetime from exponential growth with storage to a bounded interval.
+
 ## Can a visible wave gain or lose energy with the same measurements?
 
 [Same visible flow, opposite energy changes](atlas/HIDDEN_STRESS.md) gives smooth periodic flows with identical averaged velocities, energy spectra and dissipation at one instant. Eight visible waves admit all 256 patterns of growth and decay. Measuring how two hidden velocity components vary together fixes the initial forecast.
