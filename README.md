@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## How often must a fluid record be refreshed?
+
+[A plane through the fluid](atlas/PLANE_READOUT.md) can carry a full movie of independent values from one initial preparation. In the quadratic model, reading that movie amplifies noise exponentially. A matching construction shows how often fresh input is needed for reliable data transport with polynomial gain.
+
 ## Can two invisible signals produce a visible matrix product?
 
 [Motion below the resolution limit](atlas/HIDDEN_PRODUCT.md) places two inputs in the fine scales of a three-dimensional fluid. A coarse detector recovers their product from the quadratic response at a positive delay. The construction and a matching bound connect the two nine-fourths exponents under stated calibration assumptions.
