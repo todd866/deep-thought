@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can a reader form if each partial connection costs heat and does nothing useful?
+
+[Four contacts that only pay together](atlas/FOUR_CONTACTS.md) starts with every contact disconnected. One at a time, they can form a link that lets the clock read its last four events. The model gives a range of prices where fewer changes of rule pay for the search and upkeep. A separate test checks whether the clock actually remembers.
+
 ## Can the same history sustain one clock and destabilise another?
 
 [One more write of delay](atlas/CLOCK_DELAY.md) compares two clocks that record exactly the same bits and exchange the same heat. At a delay of three writes, one rule can protect itself. At four, none can. The population learns which function reads its recent history while its connections keep changing.
