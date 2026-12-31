@@ -10,6 +10,14 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can a visible wave gain or lose energy with the same measurements?
+
+[Same visible flow, opposite energy changes](atlas/HIDDEN_STRESS.md) gives smooth periodic flows with identical averaged velocities, energy spectra and dissipation at one instant. Eight visible waves admit all 256 patterns of growth and decay. Measuring how two hidden velocity components vary together fixes the initial forecast.
+
+## Can a clock lift a weight by remembering its past?
+
+[A clock and a weight](atlas/HISTORY_LIFT.md) uses the last four writes to recover a bias from a stream that looks completely random. Even a device with the entire stream and an independent replay of the clock faces a bound on what it can lift. The proof of the bound allows infinitely many hidden degrees of freedom.
+
 ## Can a reader form if each partial connection costs heat and does nothing useful?
 
 [Four contacts that only pay together](atlas/FOUR_CONTACTS.md) starts with every contact disconnected. One at a time, they can form a link that lets the clock read its last four events. The model gives a range of prices where fewer changes of rule pay for the search and upkeep. A separate test checks whether the clock actually remembers.
