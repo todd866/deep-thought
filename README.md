@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## Can a clock create the conditions that keep it running?
+
+[A clock that protects its own rule](atlas/SELF_WIRED_CLOCK.md) feeds its current answer into the next round of observations. The population can keep the rule while every connection changes. Cutting that feedback can destabilise the clock even when the heat path and every four-wire distribution are preserved.
+
 ## Can one clock teach another to keep a different rhythm?
 
 [The five-wire relay](atlas/FIVE_WIRE_RELAY.md) links two populations. Either rule learned by the first gives it a six-step return. Which one it learns can steer the second toward a common return of 6, 21 or 31 steps. Any four of the five control wires have exactly the same joint distribution in both cases. The note shows what the shared signal changes and how much observation the guarantee costs.
