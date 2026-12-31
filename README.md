@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## How many dimensions does a model of a singular flow need?
+
+[One flow, two different answers](atlas/PROFILE_WIDTH.md) studies the proposed Alpöge–Buckmaster profile. A fixed list of velocity pictures can suffice at fixed accuracy. Reproducing the changing shape of the velocity gradient demands more patterns, even when the model learns from the entire trajectory. The cost depends on whether the observer knows where to look.
+
 ## What happens just before a viscosity change causes breakdown?
 
 [Counting waves near breakdown](atlas/VISCOSITY_EDGE.md) fixes the flow preparation and varies only viscosity. Given one failing run, smooth runs approaching the highest failing viscosity need increasingly many Fourier waves to capture half the peak enstrophy. A shrinking profile shows why that count can grow even when the shape stays simple.
