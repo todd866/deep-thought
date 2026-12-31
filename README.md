@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## What happens just before a viscosity change causes breakdown?
+
+[Counting waves near breakdown](atlas/VISCOSITY_EDGE.md) fixes the flow preparation and varies only viscosity. Given one failing run, smooth runs approaching the highest failing viscosity need increasingly many Fourier waves to capture half the peak enstrophy. A shrinking profile shows why that count can grow even when the shape stays simple.
+
 ## How much can a smooth fluid hide?
 
 [The cost of a fluid forecast](atlas/VISCOUS_FORECAST.md) counts the extra bits a camera needs when it averages away one direction. In a smooth shear the worst-case cost grows as the inverse square root of viscosity, even with a fixed error tolerance and all initial Fourier powers known.
