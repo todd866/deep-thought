@@ -10,6 +10,14 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## How much can a smooth fluid hide?
+
+[The cost of a fluid forecast](atlas/VISCOUS_FORECAST.md) counts the extra bits a camera needs when it averages away one direction. In a smooth shear the worst-case cost grows as the inverse square root of viscosity, even with a fixed error tolerance and all initial Fourier powers known.
+
+## Can a clock keep a direction after replacing its whole memory?
+
+[A clock that learns from its own swaps](atlas/WIRING_VOTE.md) uses a thermal collision and recent history to choose which neighbours exchange. On the same four-turn task, a short extension of the memory loses a competition while a longer one wins. Even the complete stationary film of the wiring hides the direction of heat flow.
+
 ## What changes between ticks?
 
 [The geometry between ticks](atlas/GROWING_CLOCK.md) gives a reversible system that revisits every finite wiring of a countable set of sites while a clock always sees the same connections. A second example shows how the order of two hidden turns can flip the next bit. A thermal model asks how a clock can grow from zero active cells.
