@@ -12,6 +12,8 @@ A proof can be true and still support the wrong intuition about a system. Lean c
 
 ## How much must a fluid predictor remember?
 
+[How many independent outcomes can one flow preparation encode?](atlas/VISCOSITY_BANDS.md) Exactly 35 when nominal viscosities span a factor of two and each setting allows 1% error. The Lean proof uses the released unforced Navier–Stokes theorem directly. Each query requires a fresh run.
+
 [One initial shape, many outcomes](atlas/RAY_OBSERVATION.md) derives a conditional memory bound from the proposed unforced Navier–Stokes ray theorem. If a reader must answer any one of $n$ amplitude questions from a saved summary, even the exact question index can leave it needing $n$ bits. The note also bounds how closely opposite outcomes can be spaced at fixed control precision.
 
 ## Can two players lose a joint ability while each looks unchanged?

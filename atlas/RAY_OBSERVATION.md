@@ -4,7 +4,7 @@ Take a smooth, compactly supported, divergence-free velocity field $a$ on $\math
 
 Under the [pinned ray theorem](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/MathematicalPhysics/NavierStokes/WholeSpace/FirstSingularities.lean#L67-L108), one can choose $a$ so the outcomes are **global, breakdown, global, breakdown**. At the centre both breakdowns can even have the same prescribed positive time and location. The outcomes persist for small solenoidal $H^3$ perturbations of the base field. The events can move.
 
-**Status.** We checked the implications in Lean against the [upstream definitions](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/MathematicalPhysics/NavierStokes/WholeSpace/Formulation.lean). The upstream existence theorem remains an explicit hypothesis here. We did not independently replay its proof.
+**Status.** We checked the implications in Lean against the [upstream definitions](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/MathematicalPhysics/NavierStokes/WholeSpace/Formulation.lean). The upstream existence theorem remains an explicit hypothesis here. A subsequent run with --apply linked that hypothesis to the compiled upstream theorem and passed all 13 checks. This does not independently validate the upstream formalisation.
 
 ## What a prediction must remember
 
@@ -34,7 +34,7 @@ $$
 R>\left(\frac{1+\eta}{1-\eta}\right)^{m-1}.
 $$
 
-**With 1% tolerance, a twofold range permits at most 35 alternating settings.** For 100 settings in that range, the tolerance must be below about 0.350073%. These are necessary limits. The PDE could allow much less. The argument also applies to a reader facing overlapping measurement errors and required to answer correctly for every allowed error.
+**With 1% tolerance, a twofold range permits at most 35 alternating settings.** For 100 settings in that range, the tolerance must be below about 0.350073%. These are necessary amplitude limits. For viscosity as the control, [the same 35-setting limit is sharp](VISCOSITY_BANDS.md). The argument also applies to a reader facing overlapping measurement errors and required to answer correctly for every allowed error.
 
 There is a direct consequence for the upstream stability neighbourhood. For $f=(1+\delta)a$, the relative $H^3$ distance from $a$ is $|\delta|$. If an open ball of radius $r$ preserves two opposite labels, every smaller relative tolerance than $r/\|a\|_{H^3}$ works along this direction. Taking a limit gives
 
@@ -54,7 +54,7 @@ This standalone check uses the upstream Lean 4.34.1 environment, separate from t
 python3 -B /path/to/deep-thought/atlas/check_ray_observation.py /path/to/openai-math/lean
 ~~~
 
-The checker pins three source hashes, compares the solution and [comparator](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/NavierStokesPrescribedBlowup.lean#L254-L267) headers, and checks that the resulting proposition is definitionally equal to **RayLaw**. It never imports the comparator. The default run checks 13 theorems with warnings as errors. Their axiom reports listed only propext, Classical.choice and Quot.sound. Source hashes do not authenticate prebuilt dependencies. The optional --apply mode requires a compiled FirstSingularities module and was not used for this result.
+The checker pins three source hashes, compares the solution and [comparator](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/ComparatorChallenges/NavierStokesPrescribedBlowup.lean#L254-L267) headers, and checks that the resulting proposition is definitionally equal to **RayLaw**. It never imports the comparator. The default run checks 13 theorems with warnings as errors. Their axiom reports listed only propext, Classical.choice and Quot.sound. Source hashes do not authenticate prebuilt dependencies. The optional --apply mode requires a compiled FirstSingularities module and passed on the pinned build.
 
 - **exclusive**, **centre_in** use maximal existence time and the solenoidal ball definition directly.
 - **prescribe**, **shatter**, **disjoint_codes**, **advice**, **four**, **no_threshold**, **no_shape**, **separate_bins** take RayLaw as input.
