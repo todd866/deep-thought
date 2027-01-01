@@ -10,6 +10,10 @@ Work in progress on the wider programme lives in the [Workshop](https://github.c
 
 A proof can be true and still support the wrong intuition about a system. Lean checks the statement we gave it. To test the inference we make from that statement, we build two worlds that agree on the observations and ask whether they disagree on the prediction.
 
+## How much must a fluid predictor remember?
+
+[One initial shape, many outcomes](atlas/RAY_OBSERVATION.md) derives a conditional memory bound from the proposed unforced Navier–Stokes ray theorem. If a reader must answer any one of $n$ amplitude questions from a saved summary, even the exact question index can leave it needing $n$ bits. The note also bounds how closely opposite outcomes can be spaced at fixed control precision.
+
 ## Can two players lose a joint ability while each looks unchanged?
 
 [The magic square](models/SQUARE.md) gives a controlled test. With the measurements fixed, coupling a third register to the shared state can lower perfect play to two wins in three. Every local answer distribution stays the same. [Changing the strategy](models/REPLAN.md) recovers a quantum advantage whenever any two branch states in the register still overlap.
